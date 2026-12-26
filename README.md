@@ -1,33 +1,86 @@
 # TipidPC Laptop Tracker (Chrome Extension + Google Sheets)
 
-A lightweight **Chrome Extension (Manifest V3)** + **Google Sheets** pipeline for tracking laptop listings from a configurable list of TipidPC sellers (default: 3 sellers), extracting core laptop specs, scoring **Laptop/Mobile GPUs** via a hybrid benchmark lookup + external refresh, and automatically ranking listings across formula-driven view tabs.
+A lightweight **Chrome Extension (Manifest V3)** + **Google Sheets** pipeline for tracking laptop listings from a configurable list of TipidPC sellers (default: 3 sellers), extracting normalized laptop specs, scoring **Laptop/Mobile GPUs** via a bundled 120+ GPU seed + optional NotebookCheck/PassMark refresh, and ranking listings across formula-driven Sheet views.
 
-> **Current Status:** Blueprint & Teamwork Execution Plan complete. Ready to build using `/teamwork` or a multi-agent orchestrator.
-
----
-
-## Architecture at a Glance
-
-1. **Chrome Extension (MV3)** — Runs inside your real browser session (respecting normal session state and polite rate limits). Supports:
-   - **Sync All Configured Sellers** (incremental: only opens `viewitem.php` detail pages for new or changed listings)
-   - **Extract Current Page** (one-click capture on any TipidPC seller or listing page)
-   - **Refresh GPU Benchmarks** (pulls updated public mobile GPU scores into the sheet)
-2. **Google Apps Script Web App (`Code.gs`)** — Zero-OAuth HTTPS bridge that serves the known listing index (`GET`) and performs atomic upserts (`POST`) into `Raw_Listings`, tracking price drops and marking missing items as `Removed`.
-3. **Google Sheets Database & Views** —
-   - **Core Tabs:** `Config` (your 3 seller usernames — never committed to Git), `Raw_Listings` (database), `GPU_Benchmarks` (mobile GPU score lookup table)
-   - **Auto-Sorted View Tabs:** `By_Price`, `By_GPU_Power`, `Best_Value` (GPU score per ₱1,000), `Price_Drops`, and `Unmatched_GPUs`
+> **Status:** Extension, parser, GPU benchmark engine, and Google Apps Script backend built and verified locally. Ready for live Google Sheet + Chrome extension setup (Phase 3 below).
 
 ---
 
-## Documentation
+## Architecture & Project Layout
 
-- **[Architecture Blueprint](docs/BLUEPRINT.md)** — Full technical specification: data flow, TipidPC DOM extraction strategy, laptop spec parser, hybrid mobile GPU benchmark system, complete Google Sheets column schema & verified formulas, Apps Script API contract, and security rules.
-- **[Teamwork / Orchestrator Execution Plan](docs/EXECUTION_PLAN.md)** — Phased parallel workstreams, strict file-ownership matrix, shared TypeScript contracts, acceptance criteria, and copy-paste kickoff prompts for `/teamwork` or orchestrators.
-- **[Local Config Template](config.example.json)** — Example structure for local seller usernames & webhook settings (`config.local.json` is gitignored).
+1. **Chrome Extension (`src/` → `dist/`)** — Runs in your normal Chrome session with polite sequential delays (`1500–2500ms`):
+   - **Sync All Sellers (`full_seller_sync`)**: Crawls `/users/<username>/items` (plus legacy `useritems.php` URLs), compares `meta_hash` against `Raw_Listings`, fetches `/items/<id>` detail pages only for new or title-changed listings, filters accessories, and uploads updates.
+   - **Extract Current Page (`single_page_upsert`)**: One-click upsert for any open TipidPC seller, item, or search page without marking other listings as removed.
+   - **Hybrid Mobile GPU Benchmarks (`src/benchmarks/`)**: Auto-seeds 120+ laptop GPUs when `GPU_Benchmarks` is empty, and supports manual refresh from NotebookCheck or PassMark via optional host permissions.
+2. **Google Apps Script Web App (`apps-script/`)** — Zero-OAuth HTTPS bridge (`SetupSheet.gs` + `Code.gs`) using `SYNC_TOKEN` auth and `LockService`, keeping `Raw_Listings!A:Q` (script-managed), `R` (`manual_gpu_override`), and `S:W` (Row-1 `ARRAYFORMULA`s) strictly disjoint.
+3. **Google Sheets Views** — `Config`, `GPU_Benchmarks`, `Raw_Listings`, plus auto-sorted query tabs: `By_Price`, `By_GPU_Power`, `Best_Value`, `Price_Drops`, and `Unmatched_GPUs`.
+
+```text
+src/
+├── background/    # Service worker, sync orchestrator, page fetcher, Sheets client
+├── benchmarks/    # 120+ mobile GPU seed, alias matcher, NotebookCheck/PassMark parsers
+├── extractor/     # Content script & DOM parsers for TipidPC seller/item pages
+├── offscreen/     # Offscreen DOMParser document for background HTML parsing
+├── options/       # Extension Options page (sellers, Web App URL, token, tuning)
+├── parser/        # Deterministic laptop spec parser & accessory filter
+├── popup/         # 360px Extension Popup (Sync All, Extract Page, Refresh GPUs)
+└── shared/        # Frozen types, storage helpers, URL parser, SHA-256 listing hash
+apps-script/       # SetupSheet.gs, Code.gs, and Apps Script setup guide
+tests/             # Unit, parser corpus, Apps Script contract, and E2E tests
+```
 
 ---
 
-## Privacy & Repo Hygiene
+## Local Development & Verification
 
-- Your **3 TipidPC seller usernames**, **Apps Script Web App URL**, and **shared sync token** are never hardcoded in source files or committed to Git. They live strictly in `chrome.storage.local` / `chrome.storage.sync` and/or your private Google Sheet `Config` tab.
-- TipidPC HTML test fixtures placed in `tests/fixtures/` should be sanitized before committing.
+```bash
+npm install
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+`npm run build` outputs the loadable MV3 extension bundle to `dist/` (`dist/manifest.json`, `dist/serviceWorker.js`, `dist/contentScript.js`, `dist/popup.html`, `dist/options.html`, `dist/offscreen.html`, and `dist/icons/`).
+
+---
+
+## Setup Guide (Phase 3)
+
+### 1. Deploy Google Sheet & Apps Script
+Follow **[apps-script/README.md](apps-script/README.md)** to:
+- Create a private Google Sheet and add `apps-script/Code.gs` and `apps-script/SetupSheet.gs`
+- Set `SYNC_TOKEN` in **Project Settings → Script Properties**
+- Run `initializeSpreadsheet()` to create all 8 tabs and formulas
+- Deploy as a **Web app** (`Execute as: Me`, `Who has access: Anyone`) and copy the `/exec` Web App URL
+
+### 2. Load the Unpacked Chrome Extension
+1. Build the extension locally if you haven't already: `npm run build`
+2. Open `chrome://extensions` in Chrome and enable **Developer mode** (top right)
+3. Click **Load unpacked** and select the **`dist/`** folder inside this repository
+
+### 3. Configure Extension Options & Test Connection
+1. Open the extension's **Options** page (via the gear icon in the popup or `chrome://extensions` → **Extension options**)
+2. Add your **3 TipidPC seller usernames** (or enable **Pull seller list from Sheet `Config` tab** if listed in `Config!A2:A`)
+3. Paste your **Apps Script Web App URL**, **Sync Token**, and **Google Spreadsheet URL**
+4. Click **Test Connection** to verify the Apps Script endpoint responds, then click **Save Settings**
+
+### 4. Run Your First Sync & Inspect the Views
+1. Click the **TipidPC Laptop Tracker** toolbar icon and click **Sync All Sellers** (the first sync automatically seeds `GPU_Benchmarks` if empty)
+   - Alternatively, browse to any TipidPC seller or item page and click **Extract Current Page**
+2. Click **Open Sheet** in the popup and inspect the generated tabs:
+   - **`By_Price`** — Active laptops sorted lowest to highest price
+   - **`By_GPU_Power`** — Active laptops ranked by mobile GPU benchmark score
+   - **`Best_Value`** — Active laptops ranked by GPU score per ₱1,000 (`perf_per_1k_php`)
+   - **`Price_Drops`** — Active listings where `price_php < prev_price_php` (`price_delta < 0`)
+   - **`Unmatched_GPUs`** — Active laptops needing a manual override in `Raw_Listings!R`
+
+---
+
+## Documentation & Privacy
+
+- **[Apps Script Setup Guide](apps-script/README.md)** — Detailed Google Sheets & Web App deployment steps
+- **[Architecture Blueprint](docs/BLUEPRINT.md)** — Full technical specification, schema, and parser design
+- **[Local Config Template](config.example.json)** — Reference shape for local configuration (`config.local.json` is gitignored)
+
+Your TipidPC seller usernames, Apps Script Web App URL, and `SYNC_TOKEN` are never committed to Git; they stay in `chrome.storage.local` and your private Google Sheet.

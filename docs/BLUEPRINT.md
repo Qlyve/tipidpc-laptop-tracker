@@ -10,7 +10,7 @@ Track **laptop listings** from a small, user-configured set of **TipidPC sellers
 | --- | --- |
 | **Platform** | Chrome Extension (Manifest V3, TypeScript + Vite) + Google Sheets via Google Apps Script Web App |
 | **Listing Domain** | **Laptops only** (tailored spec extraction + Laptop/Mobile GPU benchmarks) |
-| **Extraction Depth** | **Incremental:** Crawl seller listing pages (`useritems.php`), then fetch individual detail pages (`viewitem.php`) **only for new or changed listings** |
+| **Extraction Depth** | **Incremental:** Crawl seller listing pages (`/users/<username>/items`, legacy fallback `useritems.php`), then fetch individual detail pages (`/items/<id>`, legacy fallback `viewitem.php`) **only for new or changed listings** |
 | **Core Specs Parsed** | `Brand`, `Model`, `CPU`, `GPU (Mobile/Laptop)`, `RAM (GB)`, `Storage (GB)`, `Condition` |
 | **History & Status** | Upsert by `listing_id`; track `prev_price_php`, `price_delta` (price drops), `first_seen`, `last_seen`, and `Active` vs `Removed` status |
 | **GPU Power Scoring** | **Hybrid 3-layer system:** (1) Bundled mobile GPU seed table in `GPU_Benchmarks`, (2) optional external live score refresh from public benchmark databases (NotebookCheck / PassMark), (3) per-listing `manual_gpu_override` in Sheets |
@@ -31,7 +31,7 @@ flowchart LR
     end
 
     subgraph External["External Web Sources"]
-        TPC["TipidPC.com (useritems.php & viewitem.php)"]
+        TPC["TipidPC.com (/users/&lt;username&gt;/items &amp; /items/&lt;id&gt;, plus .php fallback)"]
         Bench["Public Mobile GPU Benchmarks (NotebookCheck / PassMark)"]
     end
 
@@ -70,10 +70,14 @@ flowchart LR
 
 | Page Type | Typical URL Pattern | Data Extracted |
 | --- | --- | --- |
-| **Seller Listing Index** | `https://tipidpc.com/useritems.php?username=<USER>` (plus pagination links) | `listing_id`, `title`, `price_php`, `url`, `posted_or_updated_text`, next-page URL |
-| **Item Detail Page** | `https://tipidpc.com/viewitem.php?iid=<ID>` | Full listing description, condition badge/field, location (optional), confirmed price & title |
+| **Seller Listing Index** | `https://tipidpc.com/users/<username>/items` (plus `?page=<n>` pagination; legacy fallback: `/useritems.php?username=<USER>`) | `listing_id`, `title`, `price_php`, `url`, `posted_or_updated_text`, next-page URL |
+| **Item Detail Page** | `https://tipidpc.com/items/<ID>` (legacy fallback: `/viewitem.php?iid=<ID>`) | Full listing description, condition badge/field, location (optional), confirmed price & title |
+| **Search / Marketplace** | `https://tipidpc.com/marketplace`, `/search`, `/itemsearch.php` | Listing stubs on active tab (`single_page_upsert`) |
 
-> **Phase 0 Selector Calibration Rule:** TipidPC uses legacy server-rendered HTML whose markup should never be guessed blindly. In Phase 0, capture 1 sanitized `useritems.php` snapshot and 1 sanitized `viewitem.php` snapshot into `tests/fixtures/` and centralize all DOM selectors in `src/extractor/selectors.ts`.
+> **Phase 0 Calibrated DOM Structure Summary (Live TipidPC):**
+> - **Seller Items (`/users/<username>/items`):** Contains two `<section>` blocks: `Items for Sale (N)` and `Want to Buy (M)` (with `<p class="text-tpc-text-muted">No items found.</p>` on empty sections). Only the `Items for Sale` section is parsed for active seller listings. Each item is rendered inside `<div class="card bg-tpc-surface">` / `<div class="card bg-tpc-surface-alt">` with `<a href="/items/<id>" class="font-bold">` (title), `<span class="tag ...">Used|New</span>`, `<span class="font-bold text-tpc-success">₱54,999</span>` (price), category span, seller link `<a href="/users/<username>">`, optional location span, and date span (`MM/DD/YY`). Pagination (when present) uses `<nav aria-label="Pagination">` with `<a href="...?page=<n>">` / `"Next"` links.
+> - **Item Detail (`/items/<id>`):** Uses `<h2 class="page-title">` for title, `<div class="card-info">` key/value `<p>` rows (`Section:`, `Location:`, `Condition:`, `Price:` with `<span class="font-bold text-tpc-success">₱...</span>`, `Posted:`), `<div class="bbcode-content">` for the full description, and a `Seller Info` `.card-info` block containing `<a href="/users/<username>">`.
+> - All DOM selectors are centralized in `src/extractor/selectors.ts` and verified against sanitized snapshots in `tests/fixtures/` (supporting both `tipidpc.com` and `www.tipidpc.com`).
 
 ### 3.2 Two Sync Modes (Critical Edge-Case Distinction)
 
@@ -82,20 +86,20 @@ flowchart LR
      - Active seller usernames (merged from local settings and/or `Config` tab).
      - `knownListings`: map of `{ [listing_id]: { seller, price_php, meta_hash, status } }`.
    - Iterates through each configured seller sequentially (never hammering TipidPC with parallel bursts):
-     - Loads `useritems.php?username=<seller>` (following pagination up to `maxPagesPerSeller`, default `5`).
-     - Collects all visible listing stubs + computes `meta_hash = sha256(normalizedTitle + "|" + price_php)`.
+     - Loads `/users/<seller>/items` (following pagination up to `maxPagesPerSeller`, default `5`; legacy `.php` fallback supported).
+     - Collects all visible listing stubs + computes `meta_hash = sha256(normalizedTitle + "|" + (price_php ?? "") + "|" + (hasDetail ? "1" : "0"))`.
      - Compares each listing against `knownListings`:
        - **New listing** → add to `detailQueue`.
        - **Title changed or missing detail specs** → add to `detailQueue`.
        - **Price changed only (title unchanged & specs already parsed)** → update price directly without needing a detail-page fetch (unless `forceRefreshDetails` is enabled).
        - **Unchanged** → skip detail fetch; include `listing_id` in `seenIds`.
-     - Processes `detailQueue` sequentially with jittered delay (`1500–2500ms`) to read full laptop descriptions from `viewitem.php`.
+     - Processes `detailQueue` sequentially with jittered delay (`1500–2500ms`) to read full laptop descriptions from `/items/<id>`.
    - Sends `POST` payload with `mode: "full_seller_sync"`, `syncedSellers: [...]`, `seenIdsBySeller: {...}`, and `listings: [...]`.
    - **Removed/Sold detection:** Only listings belonging to `syncedSellers` that were previously `Active` and are **not** in `seenIdsBySeller[seller]` are transitioned to `status = "Removed"`.
    - **Safety guard:** If a seller's index page fails to load (HTTP error, empty DOM parse failure, or aborted sync), that seller is **excluded** from `syncedSellers` so existing listings are never falsely marked `Removed`.
 
 2. **`Extract Current Page` (`mode: "single_page_upsert"`)**
-   - Works on whatever TipidPC tab the user currently has open (`useritems.php`, `viewitem.php`, or `itemsearch.php`).
+   - Works on whatever TipidPC tab the user currently has open (`/users/<username>/items`, `/items/<id>`, `/marketplace`, `/search`, or legacy `useritems.php`, `viewitem.php`, `itemsearch.php`).
    - Extracts visible listing(s) from the active DOM via the content script, parses laptop specs, and sends `POST` with `mode: "single_page_upsert"`.
    - **Never** marks other listings as `Removed` because it only sees a partial slice.
 
@@ -211,7 +215,7 @@ Reference table queried by `Raw_Listings` formulas.
 | `M` | `condition` | Enum | `Brand New` \| `Open Box` \| `Used` \| `Defective` \| `Unknown` |
 | `N` | `first_seen` | Timestamp | First sync timestamp (preserved on update) |
 | `O` | `last_seen` | Timestamp | Most recent sync timestamp where listing was visible |
-| `P` | `url` | URL | Direct link to `https://tipidpc.com/viewitem.php?iid=<id>` |
+| `P` | `url` | URL | Direct link to `https://tipidpc.com/items/<id>` |
 | `Q` | `meta_hash` | String | Hash of `title\|price\|has_detail` for incremental diffing (hidden column) |
 
 #### Zone 2 — User-Managed Override (`R`, untouched on upsert)
@@ -301,7 +305,7 @@ Deployed as a Google Apps Script Web App (`Execute as: Me`, `Who has access: Any
       "ram_gb": 16,
       "storage_gb": 512,
       "condition": "Used",
-      "url": "https://tipidpc.com/viewitem.php?iid=49812345",
+      "url": "https://tipidpc.com/items/49812345",
       "meta_hash": "d4e5f6..."
     }
   ]
@@ -388,11 +392,13 @@ tipidpc-laptop-tracker/
 │   ├── shared/
 │   │   ├── types.ts              # Frozen cross-module data & messaging contracts
 │   │   ├── constants.ts          # Default throttle, URLs, sheet limits
+│   │   ├── hash.ts               # Deterministic SHA-256 meta_hash helper
+│   │   ├── url.ts                # Modern & legacy TipidPC URL builders/parsers
 │   │   └── storage.ts            # Typed chrome.storage wrapper
 │   ├── extractor/
 │   │   ├── selectors.ts          # Single source of truth for TipidPC DOM selectors
-│   │   ├── userItemsParser.ts    # Parses useritems.php -> ListingStub[] + nextPageUrl
-│   │   ├── itemDetailParser.ts   # Parses viewitem.php -> ListingDetail
+│   │   ├── userItemsParser.ts    # Parses /users/<username>/items (+ legacy .php) -> ListingStub[] + nextPageUrl
+│   │   ├── itemDetailParser.ts   # Parses /items/<id> (+ legacy .php) -> ListingDetail
 │   │   └── contentScript.ts      # Live-page DOM extractor for active tabs
 │   ├── parser/
 │   │   ├── laptopParser.ts       # Main pipeline: raw listing -> LaptopSpecs
@@ -444,7 +450,7 @@ tipidpc-laptop-tracker/
 
 | Risk / Edge Case | Mitigation |
 | --- | --- |
-| **TipidPC HTML structure differs from expectations** | Capture real sanitized `useritems.php` & `viewitem.php` snapshots in Phase 0; isolate all DOM selectors in `src/extractor/selectors.ts` with snapshot tests. |
+| **TipidPC HTML structure differs from expectations** | Capture real sanitized `/users/<username>/items` & `/items/<id>` snapshots in Phase 0; isolate all DOM selectors in `src/extractor/selectors.ts` with snapshot tests (supporting legacy `.php` fallbacks). |
 | **TipidPC returns an interstitial or requires active tab rendering** | `PageFetcher` falls back cleanly from `fetch`+Offscreen to a single inactive browser tab inside the user's real session; pauses and prompts user if login/check is needed (never attempts to bypass challenges). |
 | **Apps Script `302` redirect on `POST` drops body in `fetch`** | Explicitly include `https://script.googleusercontent.com/*` in `host_permissions` and send `Content-Type: text/plain;charset=utf-8` (standard Apps Script CORS-safe JSON pattern so Chrome avoids preflight issues and follows redirects cleanly). |
 | **VRAM misparsed as System RAM** | Mask matched GPU+VRAM character spans before running RAM extraction; cover with unit tests (e.g., `"RTX 4060 8GB 16GB RAM"`). |
