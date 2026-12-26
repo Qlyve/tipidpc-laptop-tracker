@@ -1,0 +1,18 @@
+{
+  "_comment": "Copy this file to config.local.json (gitignored) or configure these directly inside the Chrome Extension Options page and the Google Sheet Config tab.",
+  "sellers": [
+    "seller_username_1",
+    "seller_username_2",
+    "seller_username_3"
+  ],
+  "appsScriptWebAppUrl": "https://script.google.com/macros/s/REPLACE_WITH_DEPLOYMENT_ID/exec",
+  "syncToken": "REPLACE_WITH_LONG_RANDOM_SHARED_SECRET",
+  "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/REPLACE_WITH_SHEET_ID/edit",
+  "syncSettings": {
+    "maxPagesPerSeller": 5,
+    "minDelayMs": 1500,
+    "maxDelayMs": 2500,
+    "fetchDetailsMode": "incremental",
+    "benchmarkSource": "notebookcheck"
+  }
+}
