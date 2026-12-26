@@ -1,0 +1,1532 @@
+[
+  {
+    "gpu_key": "RTX 5090 Laptop",
+    "display_name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "benchmark_score": 25500,
+    "gpu_class": "dGPU",
+    "vram_gb": 24,
+    "tier": "S",
+    "source": "seed",
+    "aliases": ["rtx 5090 laptop", "rtx 5090 mobile", "geforce rtx 5090 laptop", "rtx 5090 24gb", "rtx5090"]
+  },
+  {
+    "gpu_key": "RTX 5080 Laptop",
+    "display_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "benchmark_score": 21500,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "S",
+    "source": "seed",
+    "aliases": ["rtx 5080 laptop", "rtx 5080 mobile", "geforce rtx 5080 laptop", "rtx 5080 16gb", "rtx5080"]
+  },
+  {
+    "gpu_key": "RTX 5070 Ti Laptop",
+    "display_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "benchmark_score": 17500,
+    "gpu_class": "dGPU",
+    "vram_gb": 12,
+    "tier": "S",
+    "source": "seed",
+    "aliases": ["rtx 5070 ti laptop", "rtx 5070 ti mobile", "geforce rtx 5070 ti laptop", "rtx 5070ti", "rtx5070ti"]
+  },
+  {
+    "gpu_key": "RTX 5070 Laptop",
+    "display_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "benchmark_score": 14500,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 5070 laptop", "rtx 5070 mobile", "geforce rtx 5070 laptop", "rtx5070"]
+  },
+  {
+    "gpu_key": "RTX 5060 Laptop",
+    "display_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "benchmark_score": 12000,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 5060 laptop", "rtx 5060 mobile", "geforce rtx 5060 laptop", "rtx5060"]
+  },
+  {
+    "gpu_key": "RTX 5050 Laptop",
+    "display_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "benchmark_score": 9500,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 5050 laptop", "rtx 5050 mobile", "geforce rtx 5050 laptop", "rtx5050"]
+  },
+  {
+    "gpu_key": "RTX 4090 Laptop",
+    "display_name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "benchmark_score": 20500,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "S",
+    "source": "seed",
+    "aliases": ["rtx 4090 laptop", "rtx 4090 mobile", "geforce rtx 4090 laptop", "rtx 4090 16gb", "rtx4090"]
+  },
+  {
+    "gpu_key": "RTX 4080 Laptop",
+    "display_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "benchmark_score": 17800,
+    "gpu_class": "dGPU",
+    "vram_gb": 12,
+    "tier": "S",
+    "source": "seed",
+    "aliases": ["rtx 4080 laptop", "rtx 4080 mobile", "geforce rtx 4080 laptop", "rtx 4080 12gb", "rtx4080"]
+  },
+  {
+    "gpu_key": "RTX 4070 Laptop",
+    "display_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "benchmark_score": 12300,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 4070 laptop", "rtx 4070 mobile", "geforce rtx 4070 laptop", "rtx 4070 8gb", "rtx4070"]
+  },
+  {
+    "gpu_key": "RTX 4060 Laptop",
+    "display_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "benchmark_score": 10500,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 4060 laptop", "rtx 4060 mobile", "geforce rtx 4060 laptop", "rtx 4060 8gb", "rtx4060"]
+  },
+  {
+    "gpu_key": "RTX 4050 Laptop",
+    "display_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "benchmark_score": 8600,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 4050 laptop", "rtx 4050 mobile", "geforce rtx 4050 laptop", "rtx 4050 6gb", "rtx4050"]
+  },
+  {
+    "gpu_key": "RTX 3080 Ti Laptop",
+    "display_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "benchmark_score": 13200,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 3080 ti laptop", "rtx 3080 ti mobile", "geforce rtx 3080 ti laptop", "rtx 3080ti", "rtx3080ti"]
+  },
+  {
+    "gpu_key": "RTX 3080 Laptop",
+    "display_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "benchmark_score": 11800,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 3080 laptop", "rtx 3080 mobile", "geforce rtx 3080 laptop", "rtx 3080 16gb", "rtx 3080 8gb", "rtx3080"]
+  },
+  {
+    "gpu_key": "RTX 3080 Max-Q",
+    "display_name": "NVIDIA GeForce RTX 3080 Max-Q",
+    "benchmark_score": 9800,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 3080 max-q", "rtx 3080 max q", "rtx 3080 maxq"]
+  },
+  {
+    "gpu_key": "RTX 3070 Ti Laptop",
+    "display_name": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+    "benchmark_score": 11400,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 3070 ti laptop", "rtx 3070 ti mobile", "geforce rtx 3070 ti laptop", "rtx 3070ti", "rtx3070ti"]
+  },
+  {
+    "gpu_key": "RTX 3070 Laptop",
+    "display_name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "benchmark_score": 10300,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 3070 laptop", "rtx 3070 mobile", "geforce rtx 3070 laptop", "rtx 3070 8gb", "rtx3070"]
+  },
+  {
+    "gpu_key": "RTX 3070 Max-Q",
+    "display_name": "NVIDIA GeForce RTX 3070 Max-Q",
+    "benchmark_score": 8900,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 3070 max-q", "rtx 3070 max q", "rtx 3070 maxq"]
+  },
+  {
+    "gpu_key": "RTX 3060 Laptop",
+    "display_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "benchmark_score": 8500,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 3060 laptop", "rtx 3060 mobile", "geforce rtx 3060 laptop", "rtx 3060 6gb", "rtx3060"]
+  },
+  {
+    "gpu_key": "RTX 3060 Max-Q",
+    "display_name": "NVIDIA GeForce RTX 3060 Max-Q",
+    "benchmark_score": 7100,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 3060 max-q", "rtx 3060 max q", "rtx 3060 maxq"]
+  },
+  {
+    "gpu_key": "RTX 3050 Ti Laptop",
+    "display_name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "benchmark_score": 5500,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx 3050 ti laptop", "rtx 3050 ti mobile", "geforce rtx 3050 ti laptop", "rtx 3050ti", "rtx3050ti"]
+  },
+  {
+    "gpu_key": "RTX 3050 6GB Laptop",
+    "display_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "benchmark_score": 5900,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx 3050 6gb laptop", "rtx 3050 6gb", "rtx3050 6gb", "geforce rtx 3050 6gb laptop"]
+  },
+  {
+    "gpu_key": "RTX 3050 4GB Laptop",
+    "display_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+    "benchmark_score": 5100,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx 3050 4gb laptop", "rtx 3050 4gb", "rtx 3050 laptop", "rtx 3050 mobile", "geforce rtx 3050 laptop", "rtx3050"]
+  },
+  {
+    "gpu_key": "RTX 2080 Super Mobile",
+    "display_name": "NVIDIA GeForce RTX 2080 Super Mobile",
+    "benchmark_score": 9800,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2080 super mobile", "rtx 2080 super laptop", "geforce rtx 2080 super mobile", "rtx 2080s", "rtx2080 super"]
+  },
+  {
+    "gpu_key": "RTX 2080 Super Max-Q",
+    "display_name": "NVIDIA GeForce RTX 2080 Super Max-Q",
+    "benchmark_score": 8200,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2080 super max-q", "rtx 2080 super max q", "rtx 2080s max-q"]
+  },
+  {
+    "gpu_key": "RTX 2080 Mobile",
+    "display_name": "NVIDIA GeForce RTX 2080 Mobile",
+    "benchmark_score": 9200,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2080 mobile", "rtx 2080 laptop", "geforce rtx 2080 mobile", "rtx2080"]
+  },
+  {
+    "gpu_key": "RTX 2080 Max-Q",
+    "display_name": "NVIDIA GeForce RTX 2080 Max-Q",
+    "benchmark_score": 7600,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2080 max-q", "rtx 2080 max q", "rtx 2080 maxq"]
+  },
+  {
+    "gpu_key": "RTX 2070 Super Mobile",
+    "display_name": "NVIDIA GeForce RTX 2070 Super Mobile",
+    "benchmark_score": 8300,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2070 super mobile", "rtx 2070 super laptop", "geforce rtx 2070 super mobile", "rtx 2070s", "rtx2070 super"]
+  },
+  {
+    "gpu_key": "RTX 2070 Super Max-Q",
+    "display_name": "NVIDIA GeForce RTX 2070 Super Max-Q",
+    "benchmark_score": 7000,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2070 super max-q", "rtx 2070 super max q"]
+  },
+  {
+    "gpu_key": "RTX 2070 Mobile",
+    "display_name": "NVIDIA GeForce RTX 2070 Mobile",
+    "benchmark_score": 7600,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2070 mobile", "rtx 2070 laptop", "geforce rtx 2070 mobile", "rtx2070"]
+  },
+  {
+    "gpu_key": "RTX 2070 Max-Q",
+    "display_name": "NVIDIA GeForce RTX 2070 Max-Q",
+    "benchmark_score": 6500,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2070 max-q", "rtx 2070 max q", "rtx 2070 maxq"]
+  },
+  {
+    "gpu_key": "RTX 2060 Mobile",
+    "display_name": "NVIDIA GeForce RTX 2060 Mobile",
+    "benchmark_score": 6400,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2060 mobile", "rtx 2060 laptop", "geforce rtx 2060 mobile", "rtx 2060 6gb", "rtx2060"]
+  },
+  {
+    "gpu_key": "RTX 2060 Max-Q",
+    "display_name": "NVIDIA GeForce RTX 2060 Max-Q",
+    "benchmark_score": 5500,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx 2060 max-q", "rtx 2060 max q", "rtx 2060 maxq"]
+  },
+  {
+    "gpu_key": "RTX 2050 Laptop",
+    "display_name": "NVIDIA GeForce RTX 2050 Laptop GPU",
+    "benchmark_score": 3800,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx 2050 laptop", "rtx 2050 mobile", "geforce rtx 2050 laptop", "rtx 2050 4gb", "rtx2050"]
+  },
+  {
+    "gpu_key": "GTX 1660 Ti Mobile",
+    "display_name": "NVIDIA GeForce GTX 1660 Ti Mobile",
+    "benchmark_score": 5900,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["gtx 1660 ti mobile", "gtx 1660 ti laptop", "geforce gtx 1660 ti mobile", "gtx 1660ti", "gtx1660ti"]
+  },
+  {
+    "gpu_key": "GTX 1660 Ti Max-Q",
+    "display_name": "NVIDIA GeForce GTX 1660 Ti Max-Q",
+    "benchmark_score": 5100,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["gtx 1660 ti max-q", "gtx 1660 ti max q", "gtx 1660ti max-q"]
+  },
+  {
+    "gpu_key": "GTX 1650 Ti Mobile",
+    "display_name": "NVIDIA GeForce GTX 1650 Ti Mobile",
+    "benchmark_score": 3900,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["gtx 1650 ti mobile", "gtx 1650 ti laptop", "geforce gtx 1650 ti mobile", "gtx 1650ti", "gtx1650ti"]
+  },
+  {
+    "gpu_key": "GTX 1650 Ti Max-Q",
+    "display_name": "NVIDIA GeForce GTX 1650 Ti Max-Q",
+    "benchmark_score": 3400,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["gtx 1650 ti max-q", "gtx 1650 ti max q", "gtx 1650ti max-q"]
+  },
+  {
+    "gpu_key": "GTX 1650 Mobile",
+    "display_name": "NVIDIA GeForce GTX 1650 Mobile",
+    "benchmark_score": 3500,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["gtx 1650 mobile", "gtx 1650 laptop", "geforce gtx 1650 mobile", "gtx 1650 4gb", "gtx1650"]
+  },
+  {
+    "gpu_key": "GTX 1650 Max-Q",
+    "display_name": "NVIDIA GeForce GTX 1650 Max-Q",
+    "benchmark_score": 3100,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["gtx 1650 max-q", "gtx 1650 max q", "gtx 1650 maxq"]
+  },
+  {
+    "gpu_key": "GTX 1080 Mobile",
+    "display_name": "NVIDIA GeForce GTX 1080 Mobile",
+    "benchmark_score": 6800,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["gtx 1080 mobile", "gtx 1080 laptop", "geforce gtx 1080 mobile", "gtx1080"]
+  },
+  {
+    "gpu_key": "GTX 1070 Mobile",
+    "display_name": "NVIDIA GeForce GTX 1070 Mobile",
+    "benchmark_score": 5600,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["gtx 1070 mobile", "gtx 1070 laptop", "geforce gtx 1070 mobile", "gtx1070"]
+  },
+  {
+    "gpu_key": "GTX 1060 Mobile",
+    "display_name": "NVIDIA GeForce GTX 1060 Mobile",
+    "benchmark_score": 4100,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["gtx 1060 mobile", "gtx 1060 laptop", "geforce gtx 1060 mobile", "gtx 1060 6gb", "gtx1060"]
+  },
+  {
+    "gpu_key": "GTX 1050 Ti Mobile",
+    "display_name": "NVIDIA GeForce GTX 1050 Ti Mobile",
+    "benchmark_score": 2450,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["gtx 1050 ti mobile", "gtx 1050 ti laptop", "geforce gtx 1050 ti mobile", "gtx 1050ti", "gtx1050ti"]
+  },
+  {
+    "gpu_key": "GTX 1050 Mobile",
+    "display_name": "NVIDIA GeForce GTX 1050 Mobile",
+    "benchmark_score": 1900,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["gtx 1050 mobile", "gtx 1050 laptop", "geforce gtx 1050 mobile", "gtx1050"]
+  },
+  {
+    "gpu_key": "GeForce MX570",
+    "display_name": "NVIDIA GeForce MX570",
+    "benchmark_score": 2100,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx570", "mx 570", "geforce mx570", "nvidia mx570"]
+  },
+  {
+    "gpu_key": "GeForce MX550",
+    "display_name": "NVIDIA GeForce MX550",
+    "benchmark_score": 1650,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx550", "mx 550", "geforce mx550", "nvidia mx550"]
+  },
+  {
+    "gpu_key": "GeForce MX450",
+    "display_name": "NVIDIA GeForce MX450",
+    "benchmark_score": 1550,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx450", "mx 450", "geforce mx450", "nvidia mx450"]
+  },
+  {
+    "gpu_key": "GeForce MX350",
+    "display_name": "NVIDIA GeForce MX350",
+    "benchmark_score": 1150,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx350", "mx 350", "geforce mx350", "nvidia mx350"]
+  },
+  {
+    "gpu_key": "GeForce MX330",
+    "display_name": "NVIDIA GeForce MX330",
+    "benchmark_score": 950,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx330", "mx 330", "geforce mx330", "nvidia mx330"]
+  },
+  {
+    "gpu_key": "GeForce MX250",
+    "display_name": "NVIDIA GeForce MX250",
+    "benchmark_score": 900,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx250", "mx 250", "geforce mx250", "nvidia mx250"]
+  },
+  {
+    "gpu_key": "GeForce MX230",
+    "display_name": "NVIDIA GeForce MX230",
+    "benchmark_score": 720,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx230", "mx 230", "geforce mx230", "nvidia mx230"]
+  },
+  {
+    "gpu_key": "GeForce MX150",
+    "display_name": "NVIDIA GeForce MX150",
+    "benchmark_score": 820,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx150", "mx 150", "geforce mx150", "nvidia mx150"]
+  },
+  {
+    "gpu_key": "GeForce MX130",
+    "display_name": "NVIDIA GeForce MX130",
+    "benchmark_score": 650,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx130", "mx 130", "geforce mx130", "nvidia mx130"]
+  },
+  {
+    "gpu_key": "GeForce MX110",
+    "display_name": "NVIDIA GeForce MX110",
+    "benchmark_score": 520,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["mx110", "mx 110", "geforce mx110", "nvidia mx110"]
+  },
+  {
+    "gpu_key": "RTX 5000 Ada Laptop",
+    "display_name": "NVIDIA RTX 5000 Ada Generation Laptop GPU",
+    "benchmark_score": 18000,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "S",
+    "source": "seed",
+    "aliases": ["rtx 5000 ada", "rtx 5000 ada laptop", "rtx 5000 ada generation laptop"]
+  },
+  {
+    "gpu_key": "RTX 4000 Ada Laptop",
+    "display_name": "NVIDIA RTX 4000 Ada Generation Laptop GPU",
+    "benchmark_score": 14500,
+    "gpu_class": "dGPU",
+    "vram_gb": 12,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 4000 ada", "rtx 4000 ada laptop", "rtx 4000 ada generation laptop"]
+  },
+  {
+    "gpu_key": "RTX 3500 Ada Laptop",
+    "display_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "benchmark_score": 12500,
+    "gpu_class": "dGPU",
+    "vram_gb": 12,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 3500 ada", "rtx 3500 ada laptop", "rtx 3500 ada generation laptop"]
+  },
+  {
+    "gpu_key": "RTX 3000 Ada Laptop",
+    "display_name": "NVIDIA RTX 3000 Ada Generation Laptop GPU",
+    "benchmark_score": 10500,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx 3000 ada", "rtx 3000 ada laptop", "rtx 3000 ada generation laptop"]
+  },
+  {
+    "gpu_key": "RTX 2000 Ada Laptop",
+    "display_name": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "benchmark_score": 8200,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 2000 ada", "rtx 2000 ada laptop", "rtx 2000 ada generation laptop"]
+  },
+  {
+    "gpu_key": "RTX 1000 Ada Laptop",
+    "display_name": "NVIDIA RTX 1000 Ada Generation Laptop GPU",
+    "benchmark_score": 6500,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx 1000 ada", "rtx 1000 ada laptop", "rtx 1000 ada generation laptop"]
+  },
+  {
+    "gpu_key": "RTX 500 Ada Laptop",
+    "display_name": "NVIDIA RTX 500 Ada Generation Laptop GPU",
+    "benchmark_score": 4200,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx 500 ada", "rtx 500 ada laptop", "rtx 500 ada generation laptop"]
+  },
+  {
+    "gpu_key": "RTX A5500 Laptop",
+    "display_name": "NVIDIA RTX A5500 Laptop GPU",
+    "benchmark_score": 12200,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx a5500", "rtx a5500 laptop", "quadro rtx a5500", "nvidia rtx a5500"]
+  },
+  {
+    "gpu_key": "RTX A5000 Laptop",
+    "display_name": "NVIDIA RTX A5000 Laptop GPU",
+    "benchmark_score": 11000,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx a5000", "rtx a5000 laptop", "quadro rtx a5000", "nvidia rtx a5000"]
+  },
+  {
+    "gpu_key": "RTX A4500 Laptop",
+    "display_name": "NVIDIA RTX A4500 Laptop GPU",
+    "benchmark_score": 10600,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rtx a4500", "rtx a4500 laptop", "quadro rtx a4500", "nvidia rtx a4500"]
+  },
+  {
+    "gpu_key": "RTX A4000 Laptop",
+    "display_name": "NVIDIA RTX A4000 Laptop GPU",
+    "benchmark_score": 9800,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx a4000", "rtx a4000 laptop", "quadro rtx a4000", "nvidia rtx a4000"]
+  },
+  {
+    "gpu_key": "RTX A3000 Laptop",
+    "display_name": "NVIDIA RTX A3000 Laptop GPU",
+    "benchmark_score": 8200,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rtx a3000", "rtx a3000 laptop", "quadro rtx a3000", "nvidia rtx a3000"]
+  },
+  {
+    "gpu_key": "RTX A2000 Laptop",
+    "display_name": "NVIDIA RTX A2000 Laptop GPU",
+    "benchmark_score": 5400,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx a2000", "rtx a2000 laptop", "rtx a2000 8gb", "rtx a2000 4gb", "quadro rtx a2000", "nvidia rtx a2000"]
+  },
+  {
+    "gpu_key": "RTX A1000 Laptop",
+    "display_name": "NVIDIA RTX A1000 Laptop GPU",
+    "benchmark_score": 4400,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx a1000", "rtx a1000 laptop", "quadro rtx a1000", "nvidia rtx a1000"]
+  },
+  {
+    "gpu_key": "RTX A500 Laptop",
+    "display_name": "NVIDIA RTX A500 Laptop GPU",
+    "benchmark_score": 3300,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rtx a500", "rtx a500 laptop", "nvidia rtx a500"]
+  },
+  {
+    "gpu_key": "Quadro RTX 5000 Mobile",
+    "display_name": "NVIDIA Quadro RTX 5000 Mobile",
+    "benchmark_score": 8800,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["quadro rtx 5000", "quadro rtx 5000 mobile", "quadro rtx 5000 max-q"]
+  },
+  {
+    "gpu_key": "Quadro RTX 4000 Mobile",
+    "display_name": "NVIDIA Quadro RTX 4000 Mobile",
+    "benchmark_score": 7600,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["quadro rtx 4000", "quadro rtx 4000 mobile", "quadro rtx 4000 max-q"]
+  },
+  {
+    "gpu_key": "Quadro RTX 3000 Mobile",
+    "display_name": "NVIDIA Quadro RTX 3000 Mobile",
+    "benchmark_score": 6100,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["quadro rtx 3000", "quadro rtx 3000 mobile", "quadro rtx 3000 max-q"]
+  },
+  {
+    "gpu_key": "Quadro T2000 Mobile",
+    "display_name": "NVIDIA Quadro T2000 Mobile",
+    "benchmark_score": 3700,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["quadro t2000", "quadro t2000 mobile", "nvidia t2000", "t2000 laptop", "t2000 4gb", "quadro t2000 max-q"]
+  },
+  {
+    "gpu_key": "T1200 Laptop",
+    "display_name": "NVIDIA T1200 Laptop GPU",
+    "benchmark_score": 3500,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["nvidia t1200", "t1200 laptop", "t1200 4gb", "quadro t1200", "rtx t1200"]
+  },
+  {
+    "gpu_key": "Quadro T1000 Mobile",
+    "display_name": "NVIDIA Quadro T1000 Mobile",
+    "benchmark_score": 3000,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["quadro t1000", "quadro t1000 mobile", "nvidia t1000", "t1000 laptop", "t1000 4gb"]
+  },
+  {
+    "gpu_key": "T600 Laptop",
+    "display_name": "NVIDIA T600 Laptop GPU",
+    "benchmark_score": 2600,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["nvidia t600", "t600 laptop", "t600 4gb", "quadro t600"]
+  },
+  {
+    "gpu_key": "T550 Laptop",
+    "display_name": "NVIDIA T550 Laptop GPU",
+    "benchmark_score": 2300,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["nvidia t550", "t550 laptop", "t550 4gb", "quadro t550"]
+  },
+  {
+    "gpu_key": "T500 Laptop",
+    "display_name": "NVIDIA T500 Laptop GPU",
+    "benchmark_score": 2100,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["nvidia t500", "t500 laptop", "t500 4gb", "quadro t500"]
+  },
+  {
+    "gpu_key": "Quadro P2000 Mobile",
+    "display_name": "NVIDIA Quadro P2000 Mobile",
+    "benchmark_score": 2200,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["quadro p2000", "quadro p2000 mobile", "nvidia quadro p2000"]
+  },
+  {
+    "gpu_key": "Quadro P1000 Mobile",
+    "display_name": "NVIDIA Quadro P1000 Mobile",
+    "benchmark_score": 1650,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["quadro p1000", "quadro p1000 mobile", "nvidia quadro p1000"]
+  },
+  {
+    "gpu_key": "Quadro P620 Mobile",
+    "display_name": "NVIDIA Quadro P620 Mobile",
+    "benchmark_score": 1350,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["quadro p620", "quadro p620 mobile", "nvidia quadro p620"]
+  },
+  {
+    "gpu_key": "Quadro P520 Mobile",
+    "display_name": "NVIDIA Quadro P520 Mobile",
+    "benchmark_score": 950,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["quadro p520", "quadro p520 mobile", "nvidia quadro p520"]
+  },
+  {
+    "gpu_key": "RX 7900M",
+    "display_name": "AMD Radeon RX 7900M",
+    "benchmark_score": 18500,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "S",
+    "source": "seed",
+    "aliases": ["rx 7900m", "radeon rx 7900m", "rx7900m"]
+  },
+  {
+    "gpu_key": "RX 7700S",
+    "display_name": "AMD Radeon RX 7700S",
+    "benchmark_score": 9800,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 7700s", "radeon rx 7700s", "rx7700s"]
+  },
+  {
+    "gpu_key": "RX 7600M XT",
+    "display_name": "AMD Radeon RX 7600M XT",
+    "benchmark_score": 9500,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 7600m xt", "radeon rx 7600m xt", "rx7600m xt"]
+  },
+  {
+    "gpu_key": "RX 7600M",
+    "display_name": "AMD Radeon RX 7600M",
+    "benchmark_score": 7800,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 7600m", "radeon rx 7600m", "rx7600m"]
+  },
+  {
+    "gpu_key": "RX 7600S",
+    "display_name": "AMD Radeon RX 7600S",
+    "benchmark_score": 7400,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 7600s", "radeon rx 7600s", "rx7600s"]
+  },
+  {
+    "gpu_key": "RX 6850M XT",
+    "display_name": "AMD Radeon RX 6850M XT",
+    "benchmark_score": 12200,
+    "gpu_class": "dGPU",
+    "vram_gb": 12,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rx 6850m xt", "radeon rx 6850m xt", "rx6850m xt"]
+  },
+  {
+    "gpu_key": "RX 6800M",
+    "display_name": "AMD Radeon RX 6800M",
+    "benchmark_score": 11200,
+    "gpu_class": "dGPU",
+    "vram_gb": 12,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["rx 6800m", "radeon rx 6800m", "rx6800m"]
+  },
+  {
+    "gpu_key": "RX 6800S",
+    "display_name": "AMD Radeon RX 6800S",
+    "benchmark_score": 8800,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 6800s", "radeon rx 6800s", "rx6800s"]
+  },
+  {
+    "gpu_key": "RX 6700M",
+    "display_name": "AMD Radeon RX 6700M",
+    "benchmark_score": 9400,
+    "gpu_class": "dGPU",
+    "vram_gb": 10,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 6700m", "radeon rx 6700m", "rx6700m"]
+  },
+  {
+    "gpu_key": "RX 6700S",
+    "display_name": "AMD Radeon RX 6700S",
+    "benchmark_score": 7600,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 6700s", "radeon rx 6700s", "rx6700s"]
+  },
+  {
+    "gpu_key": "RX 6650M XT",
+    "display_name": "AMD Radeon RX 6650M XT",
+    "benchmark_score": 8200,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 6650m xt", "radeon rx 6650m xt", "rx6650m xt"]
+  },
+  {
+    "gpu_key": "RX 6650M",
+    "display_name": "AMD Radeon RX 6650M",
+    "benchmark_score": 7400,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 6650m", "radeon rx 6650m", "rx6650m"]
+  },
+  {
+    "gpu_key": "RX 6600M",
+    "display_name": "AMD Radeon RX 6600M",
+    "benchmark_score": 7000,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["rx 6600m", "radeon rx 6600m", "rx6600m"]
+  },
+  {
+    "gpu_key": "RX 6500M",
+    "display_name": "AMD Radeon RX 6500M",
+    "benchmark_score": 4200,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rx 6500m", "radeon rx 6500m", "rx6500m"]
+  },
+  {
+    "gpu_key": "RX 6300M",
+    "display_name": "AMD Radeon RX 6300M",
+    "benchmark_score": 2100,
+    "gpu_class": "dGPU",
+    "vram_gb": 2,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["rx 6300m", "radeon rx 6300m", "rx6300m"]
+  },
+  {
+    "gpu_key": "RX 5600M",
+    "display_name": "AMD Radeon RX 5600M",
+    "benchmark_score": 5400,
+    "gpu_class": "dGPU",
+    "vram_gb": 6,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rx 5600m", "radeon rx 5600m", "rx5600m"]
+  },
+  {
+    "gpu_key": "RX 5500M",
+    "display_name": "AMD Radeon RX 5500M",
+    "benchmark_score": 4000,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rx 5500m", "radeon rx 5500m", "rx5500m"]
+  },
+  {
+    "gpu_key": "RX 5300M",
+    "display_name": "AMD Radeon RX 5300M",
+    "benchmark_score": 3100,
+    "gpu_class": "dGPU",
+    "vram_gb": 3,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["rx 5300m", "radeon rx 5300m", "rx5300m"]
+  },
+  {
+    "gpu_key": "Radeon Pro 5600M",
+    "display_name": "AMD Radeon Pro 5600M",
+    "benchmark_score": 5300,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["radeon pro 5600m", "pro 5600m"]
+  },
+  {
+    "gpu_key": "Radeon Pro 5500M",
+    "display_name": "AMD Radeon Pro 5500M",
+    "benchmark_score": 3700,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["radeon pro 5500m", "pro 5500m"]
+  },
+  {
+    "gpu_key": "Radeon Pro 5300M",
+    "display_name": "AMD Radeon Pro 5300M",
+    "benchmark_score": 2900,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["radeon pro 5300m", "pro 5300m"]
+  },
+  {
+    "gpu_key": "Radeon 890M",
+    "display_name": "AMD Radeon 890M",
+    "benchmark_score": 3950,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 890m", "amd radeon 890m", "890m"]
+  },
+  {
+    "gpu_key": "Radeon 880M",
+    "display_name": "AMD Radeon 880M",
+    "benchmark_score": 3300,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 880m", "amd radeon 880m", "880m"]
+  },
+  {
+    "gpu_key": "Radeon 860M",
+    "display_name": "AMD Radeon 860M",
+    "benchmark_score": 2650,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 860m", "amd radeon 860m", "860m"]
+  },
+  {
+    "gpu_key": "Radeon 780M",
+    "display_name": "AMD Radeon 780M",
+    "benchmark_score": 3000,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 780m", "amd radeon 780m", "780m"]
+  },
+  {
+    "gpu_key": "Radeon 760M",
+    "display_name": "AMD Radeon 760M",
+    "benchmark_score": 2350,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 760m", "amd radeon 760m", "760m"]
+  },
+  {
+    "gpu_key": "Radeon 740M",
+    "display_name": "AMD Radeon 740M",
+    "benchmark_score": 1600,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 740m", "amd radeon 740m", "740m"]
+  },
+  {
+    "gpu_key": "Radeon 680M",
+    "display_name": "AMD Radeon 680M",
+    "benchmark_score": 2550,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 680m", "amd radeon 680m", "680m"]
+  },
+  {
+    "gpu_key": "Radeon 660M",
+    "display_name": "AMD Radeon 660M",
+    "benchmark_score": 1650,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 660m", "amd radeon 660m", "660m"]
+  },
+  {
+    "gpu_key": "Radeon 610M",
+    "display_name": "AMD Radeon 610M",
+    "benchmark_score": 680,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon 610m", "amd radeon 610m", "610m"]
+  },
+  {
+    "gpu_key": "Radeon Vega 8",
+    "display_name": "AMD Radeon RX Vega 8",
+    "benchmark_score": 1150,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon vega 8", "rx vega 8", "vega 8", "amd radeon vega 8"]
+  },
+  {
+    "gpu_key": "Radeon Vega 7",
+    "display_name": "AMD Radeon RX Vega 7",
+    "benchmark_score": 1000,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon vega 7", "rx vega 7", "vega 7", "amd radeon vega 7"]
+  },
+  {
+    "gpu_key": "Radeon Vega 6",
+    "display_name": "AMD Radeon RX Vega 6",
+    "benchmark_score": 820,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon vega 6", "rx vega 6", "vega 6", "amd radeon vega 6"]
+  },
+  {
+    "gpu_key": "Radeon Vega 3",
+    "display_name": "AMD Radeon Vega 3",
+    "benchmark_score": 480,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["radeon vega 3", "vega 3", "amd radeon vega 3"]
+  },
+  {
+    "gpu_key": "Arc A770M",
+    "display_name": "Intel Arc A770M",
+    "benchmark_score": 10500,
+    "gpu_class": "dGPU",
+    "vram_gb": 16,
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["arc a770m", "intel arc a770m", "a770m"]
+  },
+  {
+    "gpu_key": "Arc A730M",
+    "display_name": "Intel Arc A730M",
+    "benchmark_score": 8400,
+    "gpu_class": "dGPU",
+    "vram_gb": 12,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["arc a730m", "intel arc a730m", "a730m"]
+  },
+  {
+    "gpu_key": "Arc A570M",
+    "display_name": "Intel Arc A570M",
+    "benchmark_score": 7200,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["arc a570m", "intel arc a570m", "a570m"]
+  },
+  {
+    "gpu_key": "Arc A550M",
+    "display_name": "Intel Arc A550M",
+    "benchmark_score": 6500,
+    "gpu_class": "dGPU",
+    "vram_gb": 8,
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["arc a550m", "intel arc a550m", "a550m"]
+  },
+  {
+    "gpu_key": "Arc A530M",
+    "display_name": "Intel Arc A530M",
+    "benchmark_score": 4800,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["arc a530m", "intel arc a530m", "a530m"]
+  },
+  {
+    "gpu_key": "Arc A370M",
+    "display_name": "Intel Arc A370M",
+    "benchmark_score": 3400,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["arc a370m", "intel arc a370m", "a370m"]
+  },
+  {
+    "gpu_key": "Arc A350M",
+    "display_name": "Intel Arc A350M",
+    "benchmark_score": 2500,
+    "gpu_class": "dGPU",
+    "vram_gb": 4,
+    "tier": "D",
+    "source": "seed",
+    "aliases": ["arc a350m", "intel arc a350m", "a350m"]
+  },
+  {
+    "gpu_key": "Intel Arc 140V",
+    "display_name": "Intel Arc Graphics 140V",
+    "benchmark_score": 3850,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["intel arc 140v", "arc 140v", "arc graphics 140v"]
+  },
+  {
+    "gpu_key": "Intel Arc 130V",
+    "display_name": "Intel Arc Graphics 130V",
+    "benchmark_score": 3200,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["intel arc 130v", "arc 130v", "arc graphics 130v"]
+  },
+  {
+    "gpu_key": "Intel Arc 140T",
+    "display_name": "Intel Arc Graphics 140T",
+    "benchmark_score": 3950,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["intel arc 140t", "arc 140t", "arc graphics 140t"]
+  },
+  {
+    "gpu_key": "Intel Arc 130T",
+    "display_name": "Intel Arc Graphics 130T",
+    "benchmark_score": 3150,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["intel arc 130t", "arc 130t", "arc graphics 130t"]
+  },
+  {
+    "gpu_key": "Intel Arc iGPU",
+    "display_name": "Intel Arc Graphics (iGPU)",
+    "benchmark_score": 3400,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["intel arc igpu", "arc igpu", "intel arc graphics"]
+  },
+  {
+    "gpu_key": "Intel Arc Graphics 8-core",
+    "display_name": "Intel Arc Graphics 8-Core iGPU",
+    "benchmark_score": 3450,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["arc graphics 8-core", "intel arc 8-core", "arc 8-cores igpu"]
+  },
+  {
+    "gpu_key": "Intel Arc Graphics 7-core",
+    "display_name": "Intel Arc Graphics 7-Core iGPU",
+    "benchmark_score": 2950,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["arc graphics 7-core", "intel arc 7-core", "arc 7-cores igpu"]
+  },
+  {
+    "gpu_key": "Intel Arc Graphics 4-core",
+    "display_name": "Intel Arc Graphics 4-Core iGPU",
+    "benchmark_score": 1900,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["arc graphics 4-core", "intel arc 4-core", "intel graphics 4-core"]
+  },
+  {
+    "gpu_key": "Intel Iris Xe",
+    "display_name": "Intel Iris Xe Graphics",
+    "benchmark_score": 1650,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["intel iris xe", "iris xe", "iris xe graphics", "intel iris xe graphics"]
+  },
+  {
+    "gpu_key": "Intel Iris Xe 96EU",
+    "display_name": "Intel Iris Xe Graphics G7 (96EU)",
+    "benchmark_score": 1750,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["iris xe 96eu", "intel iris xe 96eu", "iris xe g7 96eu"]
+  },
+  {
+    "gpu_key": "Intel Iris Xe 80EU",
+    "display_name": "Intel Iris Xe Graphics G7 (80EU)",
+    "benchmark_score": 1450,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["iris xe 80eu", "intel iris xe 80eu", "iris xe g7 80eu"]
+  },
+  {
+    "gpu_key": "Intel Iris Xe G7",
+    "display_name": "Intel Iris Xe Graphics G7",
+    "benchmark_score": 1600,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["iris xe g7", "intel iris xe g7"]
+  },
+  {
+    "gpu_key": "Intel Iris Xe G4",
+    "display_name": "Intel UHD / Iris Xe Graphics G4 (48EU)",
+    "benchmark_score": 1050,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["iris xe g4", "intel iris xe g4", "uhd graphics g4"]
+  },
+  {
+    "gpu_key": "Intel UHD Graphics",
+    "display_name": "Intel UHD Graphics",
+    "benchmark_score": 680,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["intel uhd graphics", "intel uhd", "uhd graphics", "intel uhd 620", "uhd 620", "intel hd graphics"]
+  },
+  {
+    "gpu_key": "Apple M4 Max 40-core",
+    "display_name": "Apple M4 Max 40-Core GPU",
+    "benchmark_score": 16500,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "S",
+    "source": "seed",
+    "aliases": ["apple m4 max 40-core", "m4 max 40-core", "apple m4 max", "m4 max gpu"]
+  },
+  {
+    "gpu_key": "Apple M4 Max 32-core",
+    "display_name": "Apple M4 Max 32-Core GPU",
+    "benchmark_score": 13500,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["apple m4 max 32-core", "m4 max 32-core"]
+  },
+  {
+    "gpu_key": "Apple M4 Pro 20-core",
+    "display_name": "Apple M4 Pro 20-Core GPU",
+    "benchmark_score": 9200,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["apple m4 pro 20-core", "m4 pro 20-core", "apple m4 pro", "m4 pro gpu"]
+  },
+  {
+    "gpu_key": "Apple M4 Pro 16-core",
+    "display_name": "Apple M4 Pro 16-Core GPU",
+    "benchmark_score": 7800,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["apple m4 pro 16-core", "m4 pro 16-core"]
+  },
+  {
+    "gpu_key": "Apple M4 GPU",
+    "display_name": "Apple M4 10-Core GPU",
+    "benchmark_score": 4300,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["apple m4 10-core", "apple m4 gpu", "m4 10-core", "m4 gpu"]
+  },
+  {
+    "gpu_key": "Apple M3 Max 40-core",
+    "display_name": "Apple M3 Max 40-Core GPU",
+    "benchmark_score": 14200,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["apple m3 max 40-core", "m3 max 40-core", "apple m3 max", "m3 max gpu"]
+  },
+  {
+    "gpu_key": "Apple M3 Max 30-core",
+    "display_name": "Apple M3 Max 30-Core GPU",
+    "benchmark_score": 11200,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["apple m3 max 30-core", "m3 max 30-core"]
+  },
+  {
+    "gpu_key": "Apple M3 Pro 18-core",
+    "display_name": "Apple M3 Pro 18-Core GPU",
+    "benchmark_score": 7800,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["apple m3 pro 18-core", "m3 pro 18-core", "apple m3 pro", "m3 pro gpu"]
+  },
+  {
+    "gpu_key": "Apple M3 Pro 14-core",
+    "display_name": "Apple M3 Pro 14-Core GPU",
+    "benchmark_score": 6400,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["apple m3 pro 14-core", "m3 pro 14-core"]
+  },
+  {
+    "gpu_key": "Apple M3 GPU",
+    "display_name": "Apple M3 10-Core GPU",
+    "benchmark_score": 3600,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["apple m3 10-core", "apple m3 gpu", "m3 10-core", "m3 gpu"]
+  },
+  {
+    "gpu_key": "Apple M2 Max",
+    "display_name": "Apple M2 Max 38-Core GPU",
+    "benchmark_score": 11500,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "A",
+    "source": "seed",
+    "aliases": ["apple m2 max", "apple m2 max 38-core", "apple m2 max 30-core", "m2 max gpu"]
+  },
+  {
+    "gpu_key": "Apple M2 Pro",
+    "display_name": "Apple M2 Pro 19-Core GPU",
+    "benchmark_score": 6800,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["apple m2 pro", "apple m2 pro 19-core", "apple m2 pro 16-core", "m2 pro gpu"]
+  },
+  {
+    "gpu_key": "Apple M2 GPU",
+    "display_name": "Apple M2 10-Core GPU",
+    "benchmark_score": 3100,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["apple m2 gpu", "apple m2 10-core", "apple m2 8-core", "m2 gpu"]
+  },
+  {
+    "gpu_key": "Apple M1 Max",
+    "display_name": "Apple M1 Max 32-Core GPU",
+    "benchmark_score": 9600,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "B",
+    "source": "seed",
+    "aliases": ["apple m1 max", "apple m1 max 32-core", "apple m1 max 24-core", "m1 max gpu"]
+  },
+  {
+    "gpu_key": "Apple M1 Pro",
+    "display_name": "Apple M1 Pro 16-Core GPU",
+    "benchmark_score": 5600,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "C",
+    "source": "seed",
+    "aliases": ["apple m1 pro", "apple m1 pro 16-core", "apple m1 pro 14-core", "m1 pro gpu"]
+  },
+  {
+    "gpu_key": "Apple M1 GPU",
+    "display_name": "Apple M1 8-Core GPU",
+    "benchmark_score": 2500,
+    "gpu_class": "iGPU",
+    "vram_gb": "Shared",
+    "tier": "iGPU",
+    "source": "seed",
+    "aliases": ["apple m1 gpu", "apple m1 8-core", "apple m1 7-core", "m1 gpu"]
+  }
+]
