@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TipidPC Laptop Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand">
+          <img
+            src="/icons/icon48.png"
+            alt="TipidPC Laptop Tracker"
+            class="brand-icon"
+            width="28"
+            height="28"
+          />
+          <div>
+            <h1 class="title">TipidPC Laptop Tracker</h1>
+            <p id="configSubtitle" class="subtitle">Loading settings...</p>
+          </div>
+        </div>
+        <button
+          id="settingsIconBtn"
+          type="button"
+          class="icon-btn"
+          title="Open Settings"
+          aria-label="Open Settings"
+        >
+          &#9881;
+        </button>
+      </header>
+
+      <div id="statusBanner" class="banner hidden" role="status"></div>
+
+      <section class="card actions-card">
+        <button id="syncAllBtn" type="button" class="btn btn-primary">
+          Sync All Sellers
+        </button>
+
+        <div id="progressPanel" class="progress-panel hidden">
+          <div class="progress-header">
+            <span id="progressStageLabel" class="progress-stage">Syncing...</span>
+            <button id="cancelSyncBtn" type="button" class="btn btn-danger-sm">
+              Cancel
+            </button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="progressMessage" class="progress-message"></p>
+        </div>
+
+        <div class="extract-group">
+          <button id="extractPageBtn" type="button" class="btn btn-secondary" disabled>
+            Extract Current Page
+          </button>
+          <p id="extractNote" class="helper-note">Checking active tab...</p>
+        </div>
+      </section>
+
+      <section class="card summary-card">
+        <div class="card-header-row">
+          <h2 class="section-title">Last Sync Summary</h2>
+          <span id="summaryModeBadge" class="badge hidden"></span>
+        </div>
+        <div id="summaryContent" class="summary-empty">
+          No sync run recorded yet.
+        </div>
+        <div id="summaryWarnings" class="warning-box hidden"></div>
+        <p id="summaryTimestamp" class="timestamp hidden"></p>
+      </section>
+
+      <footer class="quick-actions">
+        <button id="openSheetBtn" type="button" class="btn btn-ghost">
+          Open Sheet
+        </button>
+        <button id="refreshBenchmarksBtn" type="button" class="btn btn-ghost">
+          Refresh GPUs
+        </button>
+        <button id="openSettingsBtn" type="button" class="btn btn-ghost">
+          Settings
+        </button>
+      </footer>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

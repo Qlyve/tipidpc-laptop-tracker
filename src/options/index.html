@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — TipidPC Laptop Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <div class="header-brand">
+          <img
+            src="/icons/icon48.png"
+            alt="TipidPC Laptop Tracker"
+            width="36"
+            height="36"
+            class="header-icon"
+          />
+          <div>
+            <h1>TipidPC Laptop Tracker Settings</h1>
+            <p class="header-subtitle">
+              Configure TipidPC sellers, Google Apps Script sync, and GPU benchmark preferences.
+            </p>
+          </div>
+        </div>
+        <button id="saveTopBtn" type="button" class="btn btn-primary">
+          Save Settings
+        </button>
+      </header>
+
+      <div id="globalBanner" class="banner hidden" role="status"></div>
+
+      <form id="optionsForm" class="cards" novalidate>
+        <!-- Sellers Card -->
+        <section class="card">
+          <div class="card-head">
+            <h2>TipidPC Sellers</h2>
+            <span id="sellerCountBadge" class="badge">0 sellers</span>
+          </div>
+          <p class="card-desc">
+            Add TipidPC seller usernames to crawl during <strong>Sync All Sellers</strong>.
+            Usernames stay in local storage and are never committed to Git.
+          </p>
+
+          <div class="seller-input-row">
+            <input
+              id="sellerInput"
+              type="text"
+              class="input"
+              placeholder="Enter TipidPC username (e.g. seller_one)"
+              autocomplete="off"
+            />
+            <button id="addSellerBtn" type="button" class="btn btn-secondary">
+              Add Seller
+            </button>
+          </div>
+
+          <div id="sellerList" class="seller-chips" aria-live="polite"></div>
+
+          <label class="checkbox-row">
+            <input id="syncSellersFromSheet" type="checkbox" />
+            <span>Also pull seller list from Google Sheet <code>Config</code> tab</span>
+          </label>
+        </section>
+
+        <!-- Google Sheets & Apps Script Connection Card -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Google Sheets &amp; Apps Script Connection</h2>
+          </div>
+          <p class="card-desc">
+            Connect to your deployed Apps Script Web App using the <code>SYNC_TOKEN</code> configured in Script Properties.
+          </p>
+
+          <div class="field">
+            <label for="appsScriptWebAppUrl">Apps Script Web App URL</label>
+            <input
+              id="appsScriptWebAppUrl"
+              type="url"
+              class="input"
+              placeholder="https://script.google.com/macros/s/.../exec"
+            />
+          </div>
+
+          <div class="field">
+            <label for="syncToken">Sync Token</label>
+            <div class="token-row">
+              <input
+                id="syncToken"
+                type="password"
+                class="input"
+                placeholder="Shared secret token (SYNC_TOKEN)"
+                autocomplete="off"
+              />
+              <button
+                id="toggleTokenBtn"
+                type="button"
+                class="btn btn-secondary"
+                aria-label="Show or hide sync token"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="spreadsheetUrl">Google Spreadsheet URL</label>
+            <input
+              id="spreadsheetUrl"
+              type="url"
+              class="input"
+              placeholder="https://docs.google.com/spreadsheets/d/.../edit"
+            />
+            <span class="field-hint">Used by the "Open Sheet" quick action in the extension popup.</span>
+          </div>
+
+          <div class="inline-actions">
+            <button id="testConnectionBtn" type="button" class="btn btn-secondary">
+              Test Connection
+            </button>
+            <div id="connectionStatus" class="inline-status hidden" role="status"></div>
+          </div>
+        </section>
+
+        <!-- Sync & Benchmark Preferences Card -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Sync &amp; Benchmark Preferences</h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="minDelayMs">Min Delay Between Requests (ms)</label>
+              <input
+                id="minDelayMs"
+                type="number"
+                class="input"
+                min="250"
+                step="100"
+              />
+            </div>
+
+            <div class="field">
+              <label for="maxDelayMs">Max Delay Between Requests (ms)</label>
+              <input
+                id="maxDelayMs"
+                type="number"
+                class="input"
+                min="250"
+                step="100"
+              />
+            </div>
+
+            <div class="field">
+              <label for="maxPagesPerSeller">Max Pages per Seller</label>
+              <input
+                id="maxPagesPerSeller"
+                type="number"
+                class="input"
+                min="1"
+                max="50"
+                step="1"
+              />
+            </div>
+
+            <div class="field">
+              <label for="minLaptopPricePhp">Min Laptop Price (PHP)</label>
+              <input
+                id="minLaptopPricePhp"
+                type="number"
+                class="input"
+                min="0"
+                step="500"
+              />
+            </div>
+          </div>
+
+          <div class="toggles">
+            <label class="checkbox-row">
+              <input id="skipAccessories" type="checkbox" />
+              <span>Skip non-laptop accessories (chargers, bags, mice, parts, and items below Min Price)</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input id="forceRefreshDetails" type="checkbox" />
+              <span>Force refresh item details even when title &amp; price are unchanged</span>
+            </label>
+          </div>
+
+          <div class="field benchmark-row">
+            <div class="benchmark-select-wrap">
+              <label for="benchmarkSource">GPU Benchmark Refresh Provider</label>
+              <select id="benchmarkSource" class="input">
+                <option value="notebookcheck">NotebookCheck (Time Spy Graphics)</option>
+                <option value="passmark">PassMark (G3D Mark)</option>
+              </select>
+            </div>
+            <div class="benchmark-seed-wrap">
+              <button id="seedBenchmarksBtn" type="button" class="btn btn-secondary">
+                Seed Default GPUs to Sheet
+              </button>
+            </div>
+          </div>
+          <div id="seedStatus" class="inline-status hidden" role="status"></div>
+        </section>
+
+        <!-- Backup / Transfer Card -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Backup &amp; Transfer</h2>
+          </div>
+          <p class="card-desc">
+            Export your settings to JSON or import an existing configuration file.
+          </p>
+
+          <label class="checkbox-row">
+            <input id="includeTokenInExport" type="checkbox" />
+            <span>Include Sync Token in export (unchecked by default for safety)</span>
+          </label>
+
+          <div class="inline-actions transfer-actions">
+            <button id="exportBtn" type="button" class="btn btn-secondary">
+              Export Settings JSON
+            </button>
+            <button id="importBtn" type="button" class="btn btn-secondary">
+              Import Settings JSON
+            </button>
+            <input
+              id="importFileInput"
+              type="file"
+              accept="application/json,.json"
+              class="hidden"
+            />
+          </div>
+        </section>
+
+        <div class="save-bar">
+          <button id="resetDefaultsBtn" type="button" class="btn btn-ghost">
+            Reset Tuning Defaults
+          </button>
+          <button id="saveBottomBtn" type="submit" class="btn btn-primary">
+            Save Settings
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
