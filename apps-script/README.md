@@ -55,13 +55,15 @@ This folder contains the Google Apps Script backend for your private TipidPC Lap
 
 > If you update `Code.gs` later, use **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy** so the Web App URL stays unchanged.
 
-## Step 6: Connect the Chrome Extension
+## Step 6: Connect the Browser Extension
 
-1. Open the **TipidPC Laptop Tracker** extension **Options** page.
+1. Load the extension and open its **Options** page:
+   - **Firefox:** Run `npm run build:firefox`, open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on...** → pick `dist-firefox/manifest.json`, then click the toolbar icon → **⚙ Settings** (or `about:addons` → **Preferences** / **Options**).
+   - **Chrome / Edge / Brave:** Open `chrome://extensions` → **Developer mode** → **Load unpacked** → pick `dist/`, then click the toolbar icon → **⚙ Settings** (or **Details → Extension options**).
 2. Paste:
    - **Apps Script Web App URL** (from Step 5)
    - **Sync Token** (`SYNC_TOKEN` from Step 3)
    - **Spreadsheet URL** (from Step 1)
-3. Click **Test Connection** — it should report success and show your sheet seller count / config.
+3. Click **Test Connection** — it should report success and show your sheet seller count / config (on Firefox, approve the one-time site-permission prompt when asked).
 4. Add your TipidPC seller usernames (or enable **Pull seller list from Sheet `Config` tab**) and click **Save**.
 5. Run **Sync All Sellers** from the extension popup (the first full sync automatically seeds `GPU_Benchmarks` if empty).

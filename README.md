@@ -54,16 +54,26 @@ Follow **[apps-script/README.md](apps-script/README.md)** to:
 - Run `initializeSpreadsheet()` to create all 8 tabs and formulas
 - Deploy as a **Web app** (`Execute as: Me`, `Who has access: Anyone`) and copy the `/exec` Web App URL
 
-### 2. Load the Unpacked Chrome Extension
-1. Build the extension locally if you haven't already: `npm run build`
-2. Open `chrome://extensions` in Chrome and enable **Developer mode** (top right)
+### 2. Load the Extension in Firefox or Chrome
+
+#### Firefox
+1. Build the Firefox bundle: `npm run build:firefox` (outputs to `dist-firefox/`)
+2. Open `about:debugging#/runtime/this-firefox` in Firefox
+3. Click **Load Temporary Add-on...** and select **`dist-firefox/manifest.json`**
+   - *(Temporary add-ons unload when Firefox restarts, though your settings stay saved thanks to the fixed `gecko.id`. For a permanent install in standard Firefox, you can self-sign a `.xpi` for free as an unlisted add-on on [addons.mozilla.org](https://addons.mozilla.org/developers/).)*
+
+#### Chrome / Edge / Brave
+1. Build the Chrome bundle: `npm run build` (outputs to `dist/`)
+2. Open `chrome://extensions` and enable **Developer mode** (top right)
 3. Click **Load unpacked** and select the **`dist/`** folder inside this repository
 
 ### 3. Configure Extension Options & Test Connection
-1. Open the extension's **Options** page (via the gear icon in the popup or `chrome://extensions` → **Extension options**)
+1. Open the extension's **Options** page:
+   - **Firefox:** Click the **Extensions** puzzle icon → **TipidPC Laptop Tracker** → **⚙** / **Settings**, or open `about:addons` → **TipidPC Laptop Tracker** → **...** → **Preferences** / **Options**
+   - **Chrome:** Click the gear icon in the popup, or `chrome://extensions` → **Details** → **Extension options**
 2. Add your **3 TipidPC seller usernames** (or enable **Pull seller list from Sheet `Config` tab** if listed in `Config!A2:A`)
 3. Paste your **Apps Script Web App URL**, **Sync Token**, and **Google Spreadsheet URL**
-4. Click **Test Connection** to verify the Apps Script endpoint responds, then click **Save Settings**
+4. Click **Test Connection** to verify the Apps Script endpoint responds (on Firefox, click **Allow** on the one-time site-permission prompt), then click **Save Settings**
 
 ### 4. Run Your First Sync & Inspect the Views
 1. Click the **TipidPC Laptop Tracker** toolbar icon and click **Sync All Sellers** (the first sync automatically seeds `GPU_Benchmarks` if empty)
