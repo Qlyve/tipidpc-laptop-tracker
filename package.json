@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "build": "vite build"
+    "build": "vite build",
+    "build:firefox": "vite build --mode firefox",
+    "build:all": "vite build && vite build --mode firefox"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",

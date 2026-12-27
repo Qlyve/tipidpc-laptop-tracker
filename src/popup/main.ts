@@ -1,3 +1,4 @@
+import { CORE_HOST_ORIGINS, ensureHostPermissions } from "../shared/permissions";
 import { getSettings } from "../shared/storage";
 import type {
   BenchmarkSource,
@@ -367,6 +368,15 @@ async function refreshSyncStatus(): Promise<void> {
 
 async function handleSyncAll(): Promise<void> {
   clearBanner();
+  const granted = await ensureHostPermissions(CORE_HOST_ORIGINS);
+  if (!granted) {
+    showBanner(
+      "Site permissions for TipidPC and Google Apps Script are required to sync.",
+      "warn"
+    );
+    return;
+  }
+
   const settings = await getSettings();
   currentSettings = settings;
   renderSettingsHeader(settings);
@@ -424,6 +434,15 @@ async function handleExtractCurrentPage(): Promise<void> {
     return;
   }
   clearBanner();
+  const granted = await ensureHostPermissions(CORE_HOST_ORIGINS);
+  if (!granted) {
+    showBanner(
+      "Site permissions for TipidPC and Google Apps Script are required to extract.",
+      "warn"
+    );
+    return;
+  }
+
   isExtractingPage = true;
   els.extractPageBtn.textContent = "Extracting...";
   renderActionButtons();

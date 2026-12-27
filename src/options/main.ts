@@ -1,4 +1,5 @@
 import { DEFAULT_SETTINGS } from "../shared/constants";
+import { ensureHostPermissions, SHEETS_HOST_ORIGINS } from "../shared/permissions";
 import { getSettings, saveSettings } from "../shared/storage";
 import type {
   BenchmarkSource,
@@ -304,6 +305,16 @@ async function handleTestConnection(): Promise<void> {
     return;
   }
 
+  const granted = await ensureHostPermissions(SHEETS_HOST_ORIGINS);
+  if (!granted) {
+    setInlineStatus(
+      els.connectionStatus,
+      "Permission to access Google Apps Script is required.",
+      "warn"
+    );
+    return;
+  }
+
   els.testConnectionBtn.disabled = true;
   setInlineStatus(els.connectionStatus, "Testing connection...", "info");
 
@@ -354,6 +365,16 @@ async function handleSeedBenchmarks(): Promise<void> {
     setInlineStatus(
       els.seedStatus,
       "Configure & save Apps Script Web App URL and Sync Token first.",
+      "warn"
+    );
+    return;
+  }
+
+  const granted = await ensureHostPermissions(SHEETS_HOST_ORIGINS);
+  if (!granted) {
+    setInlineStatus(
+      els.seedStatus,
+      "Permission to access Google Apps Script is required.",
       "warn"
     );
     return;
