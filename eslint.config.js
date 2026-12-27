@@ -3,7 +3,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", "node_modules/**", "apps-script/**", "tests/fixtures/private/**"]
+    ignores: ["dist/**", "dist-firefox/**", "node_modules/**", "apps-script/**", "tests/fixtures/private/**"]
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

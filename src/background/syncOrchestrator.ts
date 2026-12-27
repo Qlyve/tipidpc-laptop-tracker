@@ -40,6 +40,7 @@ export interface SyncOrchestratorDeps {
   onProgress?: (progress: SyncProgressEvent) => Promise<void> | void;
   shouldCancel?: () => boolean;
   persistState?: boolean;
+  checkpointBatchSize?: number;
 }
 
 export async function defaultParseListing(
@@ -161,6 +162,7 @@ export async function runFullSellerSync(
   const randomFn = deps.randomFn ?? Math.random;
   const nowFn = deps.nowFn ?? (() => new Date());
   const shouldCancel = deps.shouldCancel ?? (() => false);
+  const checkpointBatchSize = Math.max(1, deps.checkpointBatchSize ?? 15);
 
   const startedAt = nowFn().toISOString();
   const syncedSellers: string[] = [];
@@ -177,6 +179,70 @@ export async function runFullSellerSync(
   let priceDrops = 0;
   let markedRemoved = 0;
   let cancelled = false;
+
+  let checkpointInserted = 0;
+  let checkpointUpdated = 0;
+  let checkpointPriceDrops = 0;
+  let checkpointFlushedCount = 0;
+  let activePendingUpserts: UpsertListingItem[] = [];
+
+  async function flushCheckpoint(
+    items: UpsertListingItem[],
+    progressContext?: {
+      sellerIdx: number;
+      totalSellers: number;
+      seller: string;
+      detailCompleted: number;
+      detailTotal: number;
+    }
+  ): Promise<void> {
+    if (items.length === 0) {
+      return;
+    }
+    const batch = items.splice(0, items.length);
+    if (progressContext) {
+      await emitProgress(
+        {
+          inProgress: true,
+          mode: "full_seller_sync",
+          stage: "uploading",
+          currentSellerIndex: progressContext.sellerIdx + 1,
+          totalSellers: progressContext.totalSellers,
+          currentSeller: progressContext.seller,
+          detailCompleted: progressContext.detailCompleted,
+          detailTotal: progressContext.detailTotal,
+          message: `Saving checkpoint (${batch.length} laptops) for ${progressContext.seller}...`
+        },
+        deps
+      );
+    }
+
+    const resp = await sheetsClient.upsertListings(
+      settings.appsScriptWebAppUrl,
+      {
+        token: settings.syncToken,
+        action: "upsert_listings",
+        mode: "single_page_upsert",
+        syncedAt: nowFn().toISOString(),
+        syncedSellers: [],
+        seenIdsBySeller: {},
+        listings: batch
+      }
+    );
+
+    if (!resp.ok) {
+      // Restore items so a later upload or error handler can retry
+      items.unshift(...batch);
+      throw new Error(resp.error ?? "Apps Script checkpoint upsert failed");
+    }
+
+    checkpointFlushedCount += batch.length;
+    if (resp.summary) {
+      checkpointInserted += resp.summary.inserted;
+      checkpointUpdated += resp.summary.updated;
+      checkpointPriceDrops += resp.summary.priceDrops;
+    }
+  }
 
   try {
     if (!settings.appsScriptWebAppUrl.trim() || !settings.syncToken.trim()) {
@@ -332,7 +398,8 @@ export async function runFullSellerSync(
       }
 
       const sellerSeenIds: string[] = [];
-      const sellerUpserts: UpsertListingItem[] = [];
+      const sellerPendingUpserts: UpsertListingItem[] = [];
+      activePendingUpserts = sellerPendingUpserts;
       const detailQueue: ListingStub[] = [];
       let sellerUnchanged = 0;
       let sellerSkippedAccessories = 0;
@@ -359,7 +426,7 @@ export async function runFullSellerSync(
           );
           if (priceOnlyProbeHash === known.meta_hash) {
             sellerSeenIds.push(stub.listing_id);
-            sellerUpserts.push({
+            sellerPendingUpserts.push({
               listing_id: stub.listing_id,
               seller,
               title: stub.title,
@@ -368,6 +435,21 @@ export async function runFullSellerSync(
               meta_hash: exactHash,
               priceOnly: true
             });
+            continue;
+          }
+        }
+
+        if (settings.skipAccessories) {
+          if (
+            stub.price_php !== null &&
+            stub.price_php < settings.minLaptopPricePhp
+          ) {
+            sellerSkippedAccessories++;
+            continue;
+          }
+          const stubPreview = await parseListingToParsedListing(stub, false);
+          if (!stubPreview.is_laptop_likely) {
+            sellerSkippedAccessories++;
             continue;
           }
         }
@@ -431,16 +513,32 @@ export async function runFullSellerSync(
         }
 
         sellerSeenIds.push(stub.listing_id);
-        sellerUpserts.push(toUpsertListingItem({ ...parsed, seller }));
+        sellerPendingUpserts.push(toUpsertListingItem({ ...parsed, seller }));
+
+        if (sellerPendingUpserts.length >= checkpointBatchSize) {
+          await flushCheckpoint(sellerPendingUpserts, {
+            sellerIdx,
+            totalSellers: sellers.length,
+            seller,
+            detailCompleted: dIdx + 1,
+            detailTotal: detailQueue.length
+          });
+        }
       }
 
       if (sellerCancelledDuringDetails || cancelled) {
+        if (sellerPendingUpserts.length > 0) {
+          await flushCheckpoint(sellerPendingUpserts);
+        }
+        activePendingUpserts = [];
         break;
       }
 
       syncedSellers.push(seller);
       seenIdsBySeller[seller] = sellerSeenIds;
-      upsertItems.push(...sellerUpserts);
+      upsertItems.push(...sellerPendingUpserts);
+      sellerPendingUpserts.length = 0;
+      activePendingUpserts = [];
       totalFound += sellerStubs.length;
       unchanged += sellerUnchanged;
       skippedAccessories += sellerSkippedAccessories;
@@ -482,12 +580,19 @@ export async function runFullSellerSync(
       }
 
       if (upsertResp.summary) {
-        inserted = upsertResp.summary.inserted;
-        updated = upsertResp.summary.updated;
-        priceDrops = upsertResp.summary.priceDrops;
+        inserted = checkpointInserted + upsertResp.summary.inserted;
+        updated = checkpointUpdated + upsertResp.summary.updated;
+        priceDrops = checkpointPriceDrops + upsertResp.summary.priceDrops;
         markedRemoved = upsertResp.summary.markedRemoved;
-        unchanged = upsertResp.summary.unchanged;
+        unchanged = Math.max(
+          0,
+          upsertResp.summary.unchanged - checkpointFlushedCount
+        );
       }
+    } else if (checkpointFlushedCount > 0) {
+      inserted = checkpointInserted;
+      updated = checkpointUpdated;
+      priceDrops = checkpointPriceDrops;
     }
 
     const finishedAt = nowFn().toISOString();
@@ -530,6 +635,18 @@ export async function runFullSellerSync(
 
     return summary;
   } catch (error) {
+    const remainingForBestEffort = [...upsertItems, ...activePendingUpserts];
+    if (remainingForBestEffort.length > 0) {
+      try {
+        await flushCheckpoint(remainingForBestEffort);
+      } catch {
+        // Best-effort checkpoint flush must never mask the primary sync error
+      }
+    }
+    inserted = checkpointInserted;
+    updated = checkpointUpdated;
+    priceDrops = checkpointPriceDrops;
+
     const errorMessage =
       error instanceof Error ? error.message : String(error);
     const finishedAt = nowFn().toISOString();

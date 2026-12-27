@@ -33,8 +33,8 @@ import {
 
 describe("shared/constants", () => {
   it("exposes expected default limits and settings", () => {
-    expect(DEFAULT_MIN_DELAY_MS).toBe(1500);
-    expect(DEFAULT_MAX_DELAY_MS).toBe(2500);
+    expect(DEFAULT_MIN_DELAY_MS).toBe(400);
+    expect(DEFAULT_MAX_DELAY_MS).toBe(800);
     expect(DEFAULT_MAX_PAGES_PER_SELLER).toBe(5);
     expect(DEFAULT_MIN_LAPTOP_PRICE_PHP).toBe(5000);
     expect(DEFAULT_SETTINGS.benchmarkSource).toBe("notebookcheck");

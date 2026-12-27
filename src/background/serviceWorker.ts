@@ -6,7 +6,8 @@ import { DEFAULT_SYNC_PROGRESS } from "../shared/constants";
 import {
   getLastSyncSummary,
   getSettings,
-  getSyncProgress
+  getSyncProgress,
+  saveSyncProgress
 } from "../shared/storage";
 import type {
   ActiveTabExtractionPayload,
@@ -41,6 +42,7 @@ export interface BenchmarkHandlers {
 export interface ServiceWorkerControllerDeps {
   orchestratorDeps?: SyncOrchestratorDeps;
   benchmarkHandlers?: BenchmarkHandlers;
+  keepAliveIntervalMs?: number;
 }
 
 function broadcastSyncProgress(progress: SyncProgressEvent): void {
@@ -119,7 +121,31 @@ export function createServiceWorkerController(
   let syncInProgress = false;
   let cancelRequested = false;
 
+  const keepAliveIntervalMs = deps.keepAliveIntervalMs ?? 15000;
+
+  function pingExtensionKeepAlive(): void {
+    if (
+      typeof chrome !== "undefined" &&
+      typeof chrome.runtime?.getPlatformInfo === "function"
+    ) {
+      try {
+        const result = chrome.runtime.getPlatformInfo();
+        if (result && typeof (result as Promise<unknown>).catch === "function") {
+          (result as Promise<unknown>).catch(() => {
+            // Ignore keep-alive errors
+          });
+        }
+      } catch {
+        // Ignore synchronous errors
+      }
+    }
+  }
+
   async function executeFullSyncBackground(): Promise<void> {
+    const keepAliveTimer =
+      keepAliveIntervalMs > 0
+        ? setInterval(pingExtensionKeepAlive, keepAliveIntervalMs)
+        : null;
     try {
       const settings = await getSettings();
       await runFullSellerSync(settings, {
@@ -140,6 +166,9 @@ export function createServiceWorkerController(
           : {})
       });
     } finally {
+      if (keepAliveTimer !== null) {
+        clearInterval(keepAliveTimer);
+      }
       syncInProgress = false;
       cancelRequested = false;
     }
@@ -196,13 +225,24 @@ export function createServiceWorkerController(
               getSyncProgress(),
               getLastSyncSummary()
             ]);
+            let resolvedProgress = progress;
+            if (!syncInProgress && progress.inProgress) {
+              resolvedProgress = {
+                ...progress,
+                inProgress: false,
+                stage: "error",
+                message:
+                  "Previous sync was interrupted by the browser. Any saved batches are already in your Sheet — click Sync All Sellers to resume."
+              };
+              try {
+                await saveSyncProgress(resolvedProgress);
+              } catch {
+                // Ignore storage persistence errors on status check
+              }
+            }
             sendResponse({
               ok: true,
-              progress: syncInProgress
-                ? progress
-                : progress.inProgress
-                  ? { ...DEFAULT_SYNC_PROGRESS }
-                  : progress,
+              progress: resolvedProgress,
               lastSummary
             } satisfies GetSyncStatusResponse);
           } catch {

@@ -7,8 +7,8 @@ export const TIPIDPC_ALLOWED_HOSTS = [
   "www.tipidpc.com"
 ] as const;
 
-export const DEFAULT_MIN_DELAY_MS = 1500;
-export const DEFAULT_MAX_DELAY_MS = 2500;
+export const DEFAULT_MIN_DELAY_MS = 400;
+export const DEFAULT_MAX_DELAY_MS = 800;
 export const DEFAULT_MAX_PAGES_PER_SELLER = 5;
 export const DEFAULT_MIN_LAPTOP_PRICE_PHP = 5000;
 

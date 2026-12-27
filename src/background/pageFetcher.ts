@@ -37,6 +37,35 @@ export interface PageFetcherDeps {
   ) => Promise<ActiveTabExtractionPayload>;
   useTabFallback?: boolean;
   tabLoadTimeoutMs?: number;
+  fetchTimeoutMs?: number;
+}
+
+async function fetchWithTimeout(
+  fetchFn: typeof fetch,
+  url: string,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<Response> {
+  if (timeoutMs <= 0) {
+    return fetchFn(url, init);
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort();
+  }, timeoutMs);
+  try {
+    return await fetchFn(url, {
+      ...init,
+      signal: controller.signal
+    });
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error(`Request timed out after ${timeoutMs}ms fetching ${url}`);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 const OFFSCREEN_PATH = "offscreen.html";
@@ -225,7 +254,8 @@ export function createPageFetcher(deps: PageFetcherDeps = {}): PageFetcher {
   const parseUserItemsFn = deps.parseUserItemsFn ?? defaultParseUserItems;
   const parseItemDetailFn = deps.parseItemDetailFn ?? defaultParseItemDetail;
   const useTabFallback = deps.useTabFallback ?? true;
-  const tabLoadTimeoutMs = deps.tabLoadTimeoutMs ?? 20000;
+  const tabLoadTimeoutMs = deps.tabLoadTimeoutMs ?? 12000;
+  const fetchTimeoutMs = deps.fetchTimeoutMs ?? 12000;
 
   let fallbackTabId: number | null = null;
 
@@ -288,10 +318,15 @@ export function createPageFetcher(deps: PageFetcherDeps = {}): PageFetcher {
       seller: string
     ): Promise<UserItemsParseResult> {
       try {
-        const response = await fetchFn(url, {
-          credentials: "include",
-          redirect: "follow"
-        });
+        const response = await fetchWithTimeout(
+          fetchFn,
+          url,
+          {
+            credentials: "include",
+            redirect: "follow"
+          },
+          fetchTimeoutMs
+        );
         if (!response.ok) {
           throw new Error(`HTTP ${response.status} fetching ${url}`);
         }
@@ -332,10 +367,15 @@ export function createPageFetcher(deps: PageFetcherDeps = {}): PageFetcher {
       seller?: string
     ): Promise<ListingDetail> {
       try {
-        const response = await fetchFn(url, {
-          credentials: "include",
-          redirect: "follow"
-        });
+        const response = await fetchWithTimeout(
+          fetchFn,
+          url,
+          {
+            credentials: "include",
+            redirect: "follow"
+          },
+          fetchTimeoutMs
+        );
         if (!response.ok) {
           throw new Error(`HTTP ${response.status} fetching ${url}`);
         }

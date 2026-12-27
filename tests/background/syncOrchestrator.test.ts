@@ -705,4 +705,301 @@ describe("background/syncOrchestrator", () => {
     expect(upsertCalls[0]?.seenIdsBySeller.SampleSeller).toEqual(["701"]);
     expect(upsertCalls[0]?.listings[0]?.seller).toBe("SampleSeller");
   });
+
+  it("flushes incremental checkpoints every checkpointBatchSize items and sums final counts accurately", async () => {
+    const stubs = ["501", "502", "503", "504", "505"].map((id) =>
+      makeStub({ listing_id: id, title: `Lenovo Legion 5 Pro ${id}`, price_php: 55000 })
+    );
+    const pageFetcher: PageFetcher = {
+      fetchUserItemsPage: vi.fn(async () => ({
+        stubs,
+        nextPageUrl: null,
+        hasEmptyState: false
+      })),
+      fetchItemDetailPage: vi.fn(async (url, seller) => {
+        const id = url.split("/").pop() ?? "501";
+        return makeDetail({
+          listing_id: id,
+          seller: seller ?? "seller_1",
+          title: `Lenovo Legion 5 Pro ${id}`,
+          price_php: 55000,
+          url
+        });
+      }),
+      close: vi.fn(async () => {})
+    };
+
+    const upsertCalls: UpsertListingsRequest[] = [];
+    const sheetsClient: SheetsClient = {
+      fetchSheetIndex: vi.fn(async () => ({
+        ok: true,
+        sellers: [],
+        config: {
+          skipAccessories: true,
+          minLaptopPricePhp: 5000,
+          benchmarkSource: "notebookcheck" as const
+        },
+        knownListings: {},
+        benchmarkCount: 10
+      })),
+      upsertListings: vi.fn(async (_url, req) => {
+        upsertCalls.push(req);
+        if (req.mode === "single_page_upsert") {
+          return {
+            ok: true,
+            summary: {
+              inserted: req.listings.length,
+              updated: 0,
+              priceDrops: 0,
+              markedRemoved: 0,
+              unchanged: 0
+            }
+          };
+        }
+        // Final full_seller_sync: 1 new listing + 4 already-checkpointed IDs seen as unchanged
+        return {
+          ok: true,
+          summary: {
+            inserted: req.listings.length,
+            updated: 0,
+            priceDrops: 0,
+            markedRemoved: 0,
+            unchanged: 4
+          }
+        };
+      }),
+      upsertBenchmarks: vi.fn(async () => ({ ok: true }))
+    };
+
+    const summary = await runFullSellerSync(makeSettings(), {
+      pageFetcher,
+      sheetsClient,
+      checkpointBatchSize: 2,
+      persistState: false
+    });
+
+    expect(upsertCalls).toHaveLength(3);
+    expect(upsertCalls[0]?.mode).toBe("single_page_upsert");
+    expect(upsertCalls[0]?.syncedSellers).toEqual([]);
+    expect(upsertCalls[0]?.listings).toHaveLength(2);
+    expect(upsertCalls[1]?.mode).toBe("single_page_upsert");
+    expect(upsertCalls[1]?.listings).toHaveLength(2);
+    expect(upsertCalls[2]?.mode).toBe("full_seller_sync");
+    expect(upsertCalls[2]?.listings).toHaveLength(1);
+    expect(upsertCalls[2]?.seenIdsBySeller.seller_1).toEqual([
+      "501",
+      "502",
+      "503",
+      "504",
+      "505"
+    ]);
+    expect(summary.inserted).toBe(5);
+    expect(summary.unchanged).toBe(0);
+  });
+
+  it("flushes already-fetched listings as a safe checkpoint when cancelled mid-seller", async () => {
+    let fetchedCount = 0;
+    let cancel = false;
+    const stubs = ["601", "602", "603", "604"].map((id) =>
+      makeStub({ listing_id: id, title: `ASUS TUF A15 ${id}`, price_php: 42000 })
+    );
+
+    const pageFetcher: PageFetcher = {
+      fetchUserItemsPage: vi.fn(async () => ({
+        stubs,
+        nextPageUrl: null,
+        hasEmptyState: false
+      })),
+      fetchItemDetailPage: vi.fn(async (url, seller) => {
+        fetchedCount++;
+        if (fetchedCount >= 2) {
+          cancel = true;
+        }
+        const id = url.split("/").pop() ?? "601";
+        return makeDetail({
+          listing_id: id,
+          seller: seller ?? "seller_1",
+          title: `ASUS TUF A15 ${id}`,
+          price_php: 42000,
+          url
+        });
+      }),
+      close: vi.fn(async () => {})
+    };
+
+    const upsertCalls: UpsertListingsRequest[] = [];
+    const sheetsClient: SheetsClient = {
+      fetchSheetIndex: vi.fn(async () => ({
+        ok: true,
+        sellers: [],
+        config: {
+          skipAccessories: true,
+          minLaptopPricePhp: 5000,
+          benchmarkSource: "notebookcheck" as const
+        },
+        knownListings: {},
+        benchmarkCount: 10
+      })),
+      upsertListings: vi.fn(async (_url, req) => {
+        upsertCalls.push(req);
+        return {
+          ok: true,
+          summary: {
+            inserted: req.listings.length,
+            updated: 0,
+            priceDrops: 0,
+            markedRemoved: 0,
+            unchanged: 0
+          }
+        };
+      }),
+      upsertBenchmarks: vi.fn(async () => ({ ok: true }))
+    };
+
+    const summary = await runFullSellerSync(makeSettings(), {
+      pageFetcher,
+      sheetsClient,
+      shouldCancel: () => cancel,
+      checkpointBatchSize: 15,
+      persistState: false
+    });
+
+    expect(summary.cancelled).toBe(true);
+    expect(summary.syncedSellers).toEqual([]);
+    expect(upsertCalls).toHaveLength(1);
+    expect(upsertCalls[0]?.mode).toBe("single_page_upsert");
+    expect(upsertCalls[0]?.syncedSellers).toEqual([]);
+    expect(upsertCalls[0]?.listings).toHaveLength(2);
+    expect(summary.inserted).toBe(2);
+  });
+
+  it("pre-filters obvious accessories and sub-min-price stubs before fetching detail pages", async () => {
+    const fetchItemDetailPage = vi.fn(async (url: string, seller?: string) =>
+      makeDetail({
+        listing_id: "701",
+        seller: seller ?? "seller_1",
+        title: "Dell XPS 15 9520",
+        price_php: 65000,
+        url
+      })
+    );
+
+    const pageFetcher: PageFetcher = {
+      fetchUserItemsPage: vi.fn(async () => ({
+        stubs: [
+          makeStub({
+            listing_id: "701",
+            title: "Dell XPS 15 9520",
+            price_php: 65000
+          }),
+          makeStub({
+            listing_id: "702",
+            title: "Original 65W USB-C Laptop Charger",
+            price_php: 850
+          })
+        ],
+        nextPageUrl: null,
+        hasEmptyState: false
+      })),
+      fetchItemDetailPage,
+      close: vi.fn(async () => {})
+    };
+
+    const sheetsClient: SheetsClient = {
+      fetchSheetIndex: vi.fn(async () => ({
+        ok: true,
+        sellers: [],
+        config: {
+          skipAccessories: true,
+          minLaptopPricePhp: 5000,
+          benchmarkSource: "notebookcheck" as const
+        },
+        knownListings: {},
+        benchmarkCount: 10
+      })),
+      upsertListings: vi.fn(async () => ({
+        ok: true,
+        summary: {
+          inserted: 1,
+          updated: 0,
+          priceDrops: 0,
+          markedRemoved: 0,
+          unchanged: 0
+        }
+      })),
+      upsertBenchmarks: vi.fn(async () => ({ ok: true }))
+    };
+
+    const summary = await runFullSellerSync(makeSettings(), {
+      pageFetcher,
+      sheetsClient,
+      persistState: false
+    });
+
+    expect(fetchItemDetailPage).toHaveBeenCalledTimes(1);
+    expect(fetchItemDetailPage).toHaveBeenCalledWith(
+      "https://tipidpc.com/items/701",
+      "seller_1"
+    );
+    expect(summary.skippedAccessories).toBe(1);
+  });
+
+  it("aborts hung pageFetcher requests after fetchTimeoutMs", async () => {
+    const hangingFetch = vi.fn(
+      (_input: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => {
+            reject(new DOMException("Aborted", "AbortError"));
+          });
+        })
+    ) as unknown as typeof fetch;
+
+    const fetcher = createPageFetcher({
+      fetchFn: hangingFetch,
+      fetchTimeoutMs: 25,
+      useTabFallback: false
+    });
+
+    await expect(
+      fetcher.fetchItemDetailPage("https://tipidpc.com/items/9999", "seller_1")
+    ).rejects.toThrow(/timed out after 25ms/i);
+  });
+
+  it("reports an interrupted sync cleanly on GET_SYNC_STATUS when background restarted mid-sync", async () => {
+    const { saveSyncProgress } = await import("../../src/shared/storage");
+    await saveSyncProgress({
+      inProgress: true,
+      mode: "full_seller_sync",
+      stage: "fetching_details",
+      currentSellerIndex: 1,
+      totalSellers: 3,
+      currentSeller: "seller_1",
+      detailCompleted: 15,
+      detailTotal: 40,
+      message: "Fetching detail 16/40..."
+    });
+
+    const controller = createServiceWorkerController();
+    const response = await new Promise<{
+      ok: boolean;
+      progress: { inProgress: boolean; stage: string; message: string };
+    }>((resolve) => {
+      controller.handleMessage(
+        { type: "GET_SYNC_STATUS" },
+        {} as chrome.runtime.MessageSender,
+        (res) =>
+          resolve(
+            res as {
+              ok: boolean;
+              progress: { inProgress: boolean; stage: string; message: string };
+            }
+          )
+      );
+    });
+
+    expect(response.ok).toBe(true);
+    expect(response.progress.inProgress).toBe(false);
+    expect(response.progress.stage).toBe("error");
+    expect(response.progress.message).toMatch(/interrupted/i);
+  });
 });
