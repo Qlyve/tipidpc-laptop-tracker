@@ -54,15 +54,24 @@ Follow **[apps-script/README.md](apps-script/README.md)** to:
 - Run `initializeSpreadsheet()` to create all 8 tabs and formulas
 - Deploy as a **Web app** (`Execute as: Me`, `Who has access: Anyone`) and copy the `/exec` Web App URL
 
-### 2. Load the Extension in Firefox or Chrome
+### 2. Run It (Choose Local One-Click App OR Browser Extension)
 
-#### Firefox
+#### Option A (Easiest — No Extension Importing): Local One-Click App
+1. Double-click **`Launch Tracker.bat`** in this folder (or run `npm run app`).
+   - Opens a clean local page (`http://127.0.0.1:4173`) in your default browser (Firefox/Chrome/Edge).
+   - Enter your 3 TipidPC seller usernames, Apps Script Web App URL, `SYNC_TOKEN`, and Spreadsheet URL once in **Settings** → click **Test Connection** → **Save Settings** (stored privately in `config.local.json`, never committed to Git).
+   - Click **Sync All Sellers** anytime — runs in Node.js (never gets killed after 30s when you go AFK, auto-saves checkpoints every 15 laptops).
+2. After saving settings once, you can also double-click **`Sync Now.bat`** (or run `npm run sync`) for a headless one-click sync without opening a browser UI.
+
+#### Option B: Browser Extension (Firefox or Chrome)
+
+##### Firefox
 1. Build the Firefox bundle: `npm run build:firefox` (outputs to `dist-firefox/`)
 2. Open `about:debugging#/runtime/this-firefox` in Firefox
 3. Click **Load Temporary Add-on...** and select **`dist-firefox/manifest.json`**
    - *(Temporary add-ons unload when Firefox restarts, though your settings stay saved thanks to the fixed `gecko.id`. For a permanent install in standard Firefox, you can self-sign a `.xpi` for free as an unlisted add-on on [addons.mozilla.org](https://addons.mozilla.org/developers/).)*
 
-#### Chrome / Edge / Brave
+##### Chrome / Edge / Brave
 1. Build the Chrome bundle: `npm run build` (outputs to `dist/`)
 2. Open `chrome://extensions` and enable **Developer mode** (top right)
 3. Click **Load unpacked** and select the **`dist/`** folder inside this repository
