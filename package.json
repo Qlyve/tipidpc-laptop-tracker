@@ -10,7 +10,10 @@
     "test": "vitest run",
     "build": "vite build",
     "build:firefox": "vite build --mode firefox",
-    "build:all": "vite build && vite build --mode firefox"
+    "build:local": "node scripts/build-local.mjs",
+    "build:all": "vite build && vite build --mode firefox && npm run build:local",
+    "app": "npm run build:local && node dist-local/server.mjs --open",
+    "sync": "npm run build:local && node dist-local/sync.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",

@@ -5,6 +5,7 @@ node_modules/
 # Build outputs
 dist/
 dist-firefox/
+dist-local/
 build/
 *.crx
 *.pem
@@ -12,6 +13,7 @@ build/
 
 # Local configuration & secrets (NEVER commit seller lists or webhook tokens)
 config.local.json
+.local-state.json
 .env
 .env.local
 .env.*.local
